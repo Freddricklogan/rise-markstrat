@@ -139,6 +139,48 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 .inview .dot{opacity:1}
 @media (max-width:820px){.twocol,.notes{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.brow .track i,.contrib .track i,.spec .bar i{transition:none;width:var(--w)}.cost div{transition:none;transform:none}#spiLine{transition:none;stroke-dashoffset:0}.dot{opacity:1}}
+
+/* simulator */
+.sim{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+.ctrl{display:grid;gap:18px}
+.ctrl label{display:grid;gap:6px;font-size:14px;color:var(--fg2)}
+.ctrl label b{display:flex;justify-content:space-between;color:var(--fg);font-family:var(--display);font-size:18px}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.out div{background:var(--bg);padding:16px;min-width:0}
+.out b{display:block;font:700 28px/1 var(--display)}
+.out small{display:block;color:var(--fg2);font-size:13px;margin-top:6px}
+.verdict{grid-column:1/-1;font-size:15px;padding:14px 16px}
+.verdict.good{color:var(--up)} .verdict.bad{color:var(--down)}
+.simnote{font-size:13px;color:var(--fg2);margin-top:12px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn.small{padding:6px 10px;font-size:13px}
+/* perceptual map */
+.pmap{border:1px solid var(--line);background:var(--bg2);padding:12px;position:relative}
+.pmap svg{width:100%;height:auto;display:block}
+.pmap .brand{cursor:pointer}
+.pmap .brand circle{transition:r .2s}
+.pmap .brand:hover circle,.pmap .brand.on circle{r:13}
+.pmap .seg{opacity:.75}
+.tip{border:1px solid var(--line);background:var(--bg);padding:12px 14px;font-size:14px;margin-top:10px;min-height:52px}
+.tip b{font-family:var(--display)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--fg2);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+/* concept cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flip{perspective:1200px;min-height:230px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;min-height:230px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.face.back{transform:rotateY(180deg);background:var(--fg);color:var(--bg)}
+.face .ch{font:500 11px var(--mono);letter-spacing:2px;color:var(--accent)}
+.face h3{font-size:20px}
+.face p{font-size:14px;color:var(--fg2)}
+.face.back p{color:var(--bg);opacity:.9}
+.face .hint{margin-top:auto;font-size:12px;color:var(--fg2)}
+.face.back a{color:var(--accent)}
+@media (max-width:820px){.sim{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
 </style></head><body>
 <div class="draft">DRAFT</div>
 <div class="ticker" aria-label="Period 3 ticker"><div class="inner">
@@ -148,7 +190,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <div class="wrap">
 <nav>
 <div class="mark"><i></i>RISE</div>
-<ul><li><a href="#products">Products</a></li><li><a href="#story">Story</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#market">Market</a></li><li><a href="#deck">Presentation</a></li><li><a href="#notes">Notes</a></li><li><a href="#team">Team</a></li></ul>
+<ul><li><a href="#run">Run RISE</a></li><li><a href="#position">Positioning</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#products">Products</a></li><li><a href="#story">Story</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#market">Market</a></li><li><a href="#deck">Presentation</a></li><li><a href="#notes">Notes</a></li><li><a href="#team">Team</a></li></ul>
 </nav>
 
 <header class="hero">
@@ -221,6 +263,62 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <div class="cost"><div style="--h:100%"><span>$227</span></div><div style="--h:67%"><span>$152</span></div><div class="last" style="--h:55%"><span>$124</span></div></div>
 <div class="costlab"><span>Period 1</span><span>Period 2</span><span>Period 3</span></div>
 </div>
+</div>
+</section>
+
+
+<section id="run">
+<p class="eyebrow">Interactive · Try it</p>
+<h2>You run RISE for a round</h2>
+<p class="sub">Set ROCK's price, production and advertising for Round 4. The model uses the sim's own levers: the retailer keeps about 35% of the shelf price, demand falls as price rises, and unit cost falls with volume (the experience curve).</p>
+<div class="sim">
+<div class="ctrl">
+<label><b><span>ROCK price</span><span id="vP" class="num">$445</span></b><input type="range" id="sP" min="380" max="520" step="5" value="445"></label>
+<label><b><span>Production plan</span><span id="vQ" class="num">330,000 units</span></b><input type="range" id="sQ" min="200" max="450" step="10" value="330"></label>
+<label><b><span>Advertising</span><span id="vA" class="num">$6.3M</span></b><input type="range" id="sA" min="2" max="10" step="0.1" value="6.3"></label>
+<div class="btnrow"><button class="btn small" data-preset="445,330,6.3">Our Round 4</button><button class="btn small" data-preset="499,330,6.3">Price war (up)</button><button class="btn small" data-preset="399,420,8">Go for volume</button><button class="btn small" data-preset="445,250,3">Play it safe</button></div>
+<p class="simnote">Simplified teaching model, not the real simulator. Demand is anchored on Period 3 (292k sold at $445 with $5.8M of advertising) and a 29% market growth rate.</p>
+</div>
+<div class="out">
+<div><b id="oD" class="num">—</b><small>Customers who want one</small></div>
+<div><b id="oS" class="num">—</b><small>Units sold (capped by production)</small></div>
+<div><b id="oC" class="num">—</b><small>Cost to build one</small></div>
+<div><b id="oM" class="num">—</b><small>Margin per unit after retailer's cut</small></div>
+<div><b id="oR" class="num">—</b><small>Revenue to RISE</small></div>
+<div><b id="oP" class="num">—</b><small>Contribution after advertising</small></div>
+<div class="verdict" id="oV"></div>
+</div>
+</div>
+</section>
+
+<section id="position">
+<p class="eyebrow">Positioning · Chapter 6</p>
+<h2>Where every brand sits in the customer's head</h2>
+<p class="sub">A perceptual map, the tool from the semantic-scales study. Horizontal: how expensive customers perceive the brand. Vertical: how powerful. Squares are what each segment says it wants. Hover or tap a brand.</p>
+<div class="pmap">
+<svg viewBox="0 0 900 520" role="img" aria-label="Perceptual map of eight Sonite brands and five segment ideal points on perceived price versus performance" id="pm">
+<line x1="80" y1="460" x2="860" y2="460" stroke="var(--fg2)"/><line x1="80" y1="40" x2="80" y2="460" stroke="var(--fg2)"/>
+<line x1="470" y1="40" x2="470" y2="460" stroke="var(--line)" stroke-dasharray="4 6"/><line x1="80" y1="250" x2="860" y2="250" stroke="var(--line)" stroke-dasharray="4 6"/>
+<text x="860" y="490" font-size="13" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">PERCEIVED PRICE →</text>
+<text x="20" y="40" font-size="13" fill="var(--fg2)" font-family="IBM Plex Mono" transform="rotate(-90 20 40)" text-anchor="end">PERFORMANCE →</text>
+<g id="pmSegs"></g><g id="pmBrands"></g>
+</svg>
+<div class="legend"><span><i style="background:var(--accent)"></i>RISE brands</span><span><i style="background:var(--fg2)"></i>Competitors</span><span><i style="background:#D08A00;border-radius:0"></i>Segment ideal point</span></div>
+<div class="tip" id="pmTip"><b>ROCK</b> sits exactly where Professionals and Gen-X want it. ROLL is priced like a premium product and performs like one, but Boomers want something cheaper. PORBOOM is aimed at their square.</div>
+</div>
+</section>
+
+<section id="concepts">
+<p class="eyebrow">From class · Martin, Marketing Strategy in the Age of AI</p>
+<h2>Six course ideas we actually used</h2>
+<p class="sub">Tap a card to flip it: the concept on the front, what RISE did with it on the back.</p>
+<div class="cards">
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 5 · 6</span><h3>Segmentation, targeting, positioning</h3><p>Divide the market, pick who you serve, own a spot in their mind.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>ROCK targets Professionals (55%) and Gen-X (45%) and holds the premium position. ROLL targeted everyone and owned nothing; PORBOOM targets Boomers alone.</p><a href="presentation.html#slide-2">Slide 2 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 7</span><h3>Product life cycle</h3><p>Introduction, growth, maturity, decline. Strategy changes at each stage.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Sonites are in growth (market +29% in P3). In growth you build capacity and defend share, so ROCK goes to 330k units rather than raising price.</p><a href="presentation.html#slide-8">Slide 8 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 8</span><h3>Experience curve</h3><p>Unit cost falls predictably as cumulative volume doubles.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>ROCK's cost went $227 → $152 → $124 from R&amp;D plus volume. ROLL at 12k units never got down the curve, which is why it costs $275.</p><a href="presentation.html#slide-6">Slide 6 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 8 · 9</span><h3>Marketing mix</h3><p>Product, price, place, promotion, set together, not one at a time.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Holding $445 while TONE cut to $427 only works because we out-spend on advertising and out-staff them in specialty stores, where 54% of Professionals shop.</p><a href="presentation.html#slide-8">Slide 8 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 5</span><h3>Market research as evidence</h3><p>Semantic scales, MDS, consumer panels: decide from data, not instinct.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Nine studies a round. The semantic scales showed ROLL scored 6.2 on price where Boomers wanted 3.7. That number, not a hunch, killed ROLL's ad budget.</p><a href="presentation.html#slide-7">Slide 7 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 2 · 3</span><h3>AI-assisted decisions (HI + AI)</h3><p>AI widens the analysis; humans own the judgment and the trade-offs.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>We used AI to read every report and draft each round's plan, then argued the trade-offs as a team: pausing ROLL was a human call the numbers only supported.</p><a href="presentation.html#slide-11">Slide 11 →</a></div></div></div>
 </div>
 </section>
 
@@ -322,18 +420,18 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <h2>What's behind each slide</h2>
 <p class="sub">Short supporting detail for anyone following along in the audience. Each note links to its slide.</p>
 <div class="notes">
-<div class="note"><span class="n">SLIDE 02</span><b>The setup</b><p>Four firms compete for five customer segments. Gen-Z is the biggest segment (28%), Boomers the smallest (14%) but the most loyal to specialty stores (73% shop there).</p><a href="presentation.html#slide-2">Slide 2 →</a></div>
-<div class="note"><span class="n">SLIDE 03</span><b>Why cost mattered from day one</b><p>At Period 0 ROCK's base cost was 51% of its price and ROLL's was 50%. The retailer takes 30–40% on top. There was no room to advertise our way to profit.</p><a href="presentation.html#slide-3">Slide 3 →</a></div>
-<div class="note"><span class="n">SLIDE 04</span><b>Round 1 in numbers</b><p>SPI 1,000 → 797. Revenue $68M → $56M. Unit share fell from 26% to 17% as we under-built ROCK.</p><a href="presentation.html#slide-4">Slide 4 →</a></div>
-<div class="note"><span class="n">SLIDE 05</span><b>Two R&amp;D projects</b><p>POROCKCRP2 and POROLLCRP2 kept every spec the same and cut base cost from $227 → $160 and $251 → $167. ROCK sold all 222k units it produced.</p><a href="presentation.html#slide-5">Slide 5 →</a></div>
-<div class="note"><span class="n">SLIDE 06</span><b>The breakout</b><p>Profit before tax $22.5M → $40.6M. ROCK's unit cost reached $124 with volume (the experience effect). It out-sold TONE at $445 vs $427.</p><a href="presentation.html#slide-6">Slide 6 →</a></div>
-<div class="note"><span class="n">SLIDE 07</span><b>The ROLL arithmetic</b><p>Shelf price $429, retailer's cut about 35%, so we receive about $279. Unit cost at 12k units: $275. Net: about $4. The consumer panel put ROLL's purchase intent with Boomers at 10% vs TOPS at 45%.</p><a href="presentation.html#slide-7">Slide 7 →</a></div>
-<div class="note"><span class="n">SLIDE 08</span><b>Round 4 decisions</b><p>Entered Nov 29. ROCK 330k units, $6.3M advertising; ROLL paused; 12 reps moved to ROCK; PORBOOM funded in full at $1.41M so it completes this period.</p><a href="presentation.html#slide-8">Slide 8 →</a></div>
-<div class="note"><span class="n">SLIDE 09</span><b>Why PORBOOM should work</b><p>Boomer ideal points sit low on features and design and high on display and power. PORBOOM trims what they don't pay for: 5 features, design 3, cost $146. At $349 that is roughly $60 a unit.</p><a href="presentation.html#slide-9">Slide 9 →</a></div>
-<div class="note"><span class="n">SLIDE 10</span><b>Reading the scoreboard</b><p>SPI rewards cumulative profit and growth. T is ahead on both. M jumped on a 414k-unit volume play at $220. We are second on cumulative profit ($101M).</p><a href="presentation.html#slide-10">Slide 10 →</a></div>
-<div class="note"><span class="n">SLIDE 11</span><b>Lessons, with receipts</b><p>Cost projects: +$19M profit in one round. Sold-out ROCK twice before we raised production enough. ROLL lost $1.1M then $2.4M before we paused it.</p><a href="presentation.html#slide-11">Slide 11 →</a></div>
-<div class="note"><span class="n">SLIDE 12</span><b>Future rounds</b><p>Gen-Z and Millennials are 46% of units and nobody owns them at a mid price. Vodites, the second market, opens later and rewards the first mover.</p><a href="presentation.html#slide-12">Slide 12 →</a></div>
-<div class="note"><span class="n">SOURCES</span><b>Where the numbers come from</b><p>Markstrat company dashboard, production report, market report, industry dashboard, semantic scales and consumer panel, Periods 0–3. Round 4 and 5 results added when they run.</p><a href="presentation.html#slide-1">Start at slide 1 →</a></div>
+<div class="note"><span class="n">SLIDE 02</span><b>The setup</b><p>Four firms compete for five customer segments. Gen-Z is the biggest segment (28%), Boomers the smallest (14%) but the most loyal to specialty stores (73% shop there).</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-2">Slide 2 →</a></div>
+<div class="note"><span class="n">SLIDE 03</span><b>Why cost mattered from day one</b><p>At Period 0 ROCK's base cost was 51% of its price and ROLL's was 50%. The retailer takes 30–40% on top. There was no room to advertise our way to profit.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-3">Slide 3 →</a></div>
+<div class="note"><span class="n">SLIDE 04</span><b>Round 1 in numbers</b><p>SPI 1,000 → 797. Revenue $68M → $56M. Unit share fell from 26% to 17% as we under-built ROCK.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-4">Slide 4 →</a></div>
+<div class="note"><span class="n">SLIDE 05</span><b>Two R&amp;D projects</b><p>POROCKCRP2 and POROLLCRP2 kept every spec the same and cut base cost from $227 → $160 and $251 → $167. ROCK sold all 222k units it produced.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-5">Slide 5 →</a></div>
+<div class="note"><span class="n">SLIDE 06</span><b>The breakout</b><p>Profit before tax $22.5M → $40.6M. ROCK's unit cost reached $124 with volume (the experience effect). It out-sold TONE at $445 vs $427.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-6">Slide 6 →</a></div>
+<div class="note"><span class="n">SLIDE 07</span><b>The ROLL arithmetic</b><p>Shelf price $429, retailer's cut about 35%, so we receive about $279. Unit cost at 12k units: $275. Net: about $4. The consumer panel put ROLL's purchase intent with Boomers at 10% vs TOPS at 45%.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-7">Slide 7 →</a></div>
+<div class="note"><span class="n">SLIDE 08</span><b>Round 4 decisions</b><p>Entered Nov 29. ROCK 330k units, $6.3M advertising; ROLL paused; 12 reps moved to ROCK; PORBOOM funded in full at $1.41M so it completes this period.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-8">Slide 8 →</a></div>
+<div class="note"><span class="n">SLIDE 09</span><b>Why PORBOOM should work</b><p>Boomer ideal points sit low on features and design and high on display and power. PORBOOM trims what they don't pay for: 5 features, design 3, cost $146. At $349 that is roughly $60 a unit.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-9">Slide 9 →</a></div>
+<div class="note"><span class="n">SLIDE 10</span><b>Reading the scoreboard</b><p>SPI rewards cumulative profit and growth. T is ahead on both. M jumped on a 414k-unit volume play at $220. We are second on cumulative profit ($101M).</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-10">Slide 10 →</a></div>
+<div class="note"><span class="n">SLIDE 11</span><b>Lessons, with receipts</b><p>Cost projects: +$19M profit in one round. Sold-out ROCK twice before we raised production enough. ROLL lost $1.1M then $2.4M before we paused it.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-11">Slide 11 →</a></div>
+<div class="note"><span class="n">SLIDE 12</span><b>Future rounds</b><p>Gen-Z and Millennials are 46% of units and nobody owns them at a mid price. Vodites, the second market, opens later and rewards the first mover.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-12">Slide 12 →</a></div>
+<div class="note"><span class="n">SOURCES</span><b>Where the numbers come from</b><p>Markstrat company dashboard, production report, market report, industry dashboard, semantic scales and consumer panel, Periods 0–3. Round 4 and 5 results added when they run.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-1">Start at slide 1 →</a></div>
 </div>
 </section>
 
@@ -368,6 +466,49 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
   function fmt(v,el){var d=+el.dataset.dec||0;var n=v.toFixed(d);if(!d)n=Math.round(v).toLocaleString('en-US');return (el.dataset.pre||'')+n+(el.dataset.suf||'');}
   var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,end=+el.dataset.count;if(reduce){el.textContent=fmt(end,el);return;}var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);p=1-Math.pow(1-p,3);el.textContent=fmt(end*p,el);if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});},{threshold:.5});
   document.querySelectorAll('[data-count]').forEach(function(x){co.observe(x)});
+})();
+
+(function(){
+  // simulator
+  var P=document.getElementById('sP'),Q=document.getElementById('sQ'),A=document.getElementById('sA');
+  if(!P)return;
+  function money(v){return (v<0?'−':'')+'$'+Math.abs(v).toFixed(1)+'M';}
+  function run(){
+    var p=+P.value,q=+Q.value*1000,a=+A.value;
+    document.getElementById('vP').textContent='$'+p;document.getElementById('vQ').textContent=q.toLocaleString('en-US')+' units';document.getElementById('vA').textContent='$'+a.toFixed(1)+'M';
+    var demand=292000*1.29*Math.pow(445/p,1.8)*(1+0.12*Math.log(a/5.8));
+    demand=Math.max(0,demand);
+    var sold=Math.min(demand,q*1.2);
+    var cost=124*Math.pow(Math.max(sold,50000)/292000,-0.10);
+    var net=p*0.65, margin=net-cost;
+    var rev=sold*net/1e6, contrib=(sold*margin)/1e6-a, inv=Math.max(0,q-sold);
+    document.getElementById('oD').textContent=Math.round(demand/1000)+'k';
+    document.getElementById('oS').textContent=Math.round(sold/1000)+'k'+(demand>q*1.2?' (sold out)':'');
+    document.getElementById('oC').textContent='$'+Math.round(cost);
+    document.getElementById('oM').textContent='$'+Math.round(margin);
+    document.getElementById('oR').textContent=money(rev);
+    document.getElementById('oP').textContent=money(contrib);
+    var v=document.getElementById('oV'),base=43.4;
+    var txt;
+    if(contrib>base+3)txt='Better than our actual Round 3 contribution of $43.4M. '+(demand>q*1.2?'You sold out, so there was more on the table.':inv>30000?'But '+Math.round(inv/1000)+'k units sit in inventory, and that costs 8% a period.':'Nice balance of volume and margin.');
+    else if(contrib>base-3)txt='About what we actually did in Round 3 ($43.4M).';
+    else txt='Below our Round 3 result of $43.4M. '+(margin<120?'Margin per unit is too thin.':demand<q*0.8?'You built far more than customers want.':'Advertising spend is not paying back.');
+    v.textContent=txt;v.className='verdict '+(contrib>base+3?'good':contrib<base-3?'bad':'');
+  }
+  [P,Q,A].forEach(function(x){x.addEventListener('input',run)});
+  document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.preset.split(',');P.value=v[0];Q.value=v[1];A.value=v[2];run();});});
+  run();
+  // perceptual map
+  var X=function(pr){return 80+(pr-1)/6*780},Y=function(pf){return 460-(pf-1)/6*420};
+  var brands=[["ROCK",5.8,5.6,true,"$445 · 292k units · Professionals and Gen-X. Sits on top of its targets' ideal points."],["ROLL",6.2,6.4,true,"$429 · 9.5k units. Perceived as expensive and powerful; Boomers want cheap and simple."],["TONE",5.6,5.5,false,"$427 · 276k units. Our closest rival; cut price in P3 and lost $21M of sales anyway."],["TOPS",4.8,6.3,false,"$334 · 165k units. Owns the Boomer square today."],["MOST",2.6,2.4,false,"$220 · 414k units. The volume play aimed at Gen-Z and Millennials."],["SOLO",3.4,3.6,false,"$293 · 169k units."],["MOVE",3.5,3.5,false,"$294 · 147k units."],["SOFT",2.5,1.4,false,"$218 · 49k units. Lost 66k units in P3."]];
+  var segs=[["Professionals",5.2,5.6],["Gen-X",5.6,5.4],["Baby Boomers",3.7,6.3],["Millennials",3.6,3.8],["Gen-Z",2.4,2.2]];
+  var ns="http://www.w3.org/2000/svg",gS=document.getElementById('pmSegs'),gB=document.getElementById('pmBrands'),tip=document.getElementById('pmTip');
+  segs.forEach(function(sg){var g=document.createElementNS(ns,'g');g.setAttribute('class','seg');var r=document.createElementNS(ns,'rect');r.setAttribute('x',X(sg[1])-7);r.setAttribute('y',Y(sg[2])-7);r.setAttribute('width',14);r.setAttribute('height',14);r.setAttribute('fill','#D08A00');var t=document.createElementNS(ns,'text');var left=(sg[0]==='Gen-Z'||sg[0]==='Gen-X');t.setAttribute('x',X(sg[1])+(left?-11:11));t.setAttribute('text-anchor',left?'end':'start');t.setAttribute('y',Y(sg[2])+(sg[0]==='Gen-X'?24:-10));t.setAttribute('font-size','12');t.setAttribute('fill','var(--fg2)');t.setAttribute('font-family','IBM Plex Mono');t.textContent=sg[0];g.appendChild(r);g.appendChild(t);gS.appendChild(g);});
+  brands.forEach(function(b){var g=document.createElementNS(ns,'g');g.setAttribute('class','brand');var c=document.createElementNS(ns,'circle');c.setAttribute('cx',X(b[1]));c.setAttribute('cy',Y(b[2]));c.setAttribute('r',b[3]?11:9);c.setAttribute('fill',b[3]?'var(--accent)':'var(--fg2)');var t=document.createElementNS(ns,'text');t.setAttribute('x',X(b[1]));t.setAttribute('y',Y(b[2])+(b[0]==='ROCK'||b[0]==='MOVE'?-18:26));t.setAttribute('font-size','13');t.setAttribute('font-weight','600');t.setAttribute('text-anchor','middle');t.setAttribute('fill','var(--fg)');t.setAttribute('font-family','Space Grotesk');t.textContent=b[0];g.appendChild(c);g.appendChild(t);
+    function sel(){document.querySelectorAll('.pmap .brand').forEach(function(x){x.classList.remove('on')});g.classList.add('on');tip.innerHTML='<b>'+b[0]+'</b> · '+b[4];}
+    g.addEventListener('mouseenter',sel);g.addEventListener('click',sel);gB.appendChild(g);});
+  // flip cards
+  document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(e){if(e.target.closest('a'))return;f.classList.toggle('on')});f.setAttribute('tabindex','0');f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){f.classList.toggle('on');e.preventDefault();}});});
 })();
 </script>
 
