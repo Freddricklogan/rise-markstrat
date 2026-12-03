@@ -28,7 +28,11 @@ a{color:var(--accent)}
 @keyframes tick{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.ticker .inner{animation:none;padding-left:16px}}
 /* nav */
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.totop{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:6;font:500 13px var(--body);padding:10px 16px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s}
+.totop.show{opacity:1;pointer-events:auto}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .mark{font:700 26px/1 var(--display);letter-spacing:-1px;display:flex;align-items:center;gap:10px}
 .mark i{display:inline-block;width:14px;height:26px;background:var(--accent);clip-path:polygon(0 100%,100% 0,100% 100%)}
 nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;font-size:15px;flex-wrap:wrap}
@@ -183,11 +187,12 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 @media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
 </style></head><body>
 <div class="draft">DRAFT</div>
+<a class="totop" id="totop" href="#top">↑ Back to menu</a>
 <div class="ticker" aria-label="Period 3 ticker"><div class="inner">
 <span>RISE SPI 1,106 <b class="u">▲ 24%</b></span><span>REV $89.4M <b class="u">▲ 24%</b></span><span>EBT $40.6M <b class="u">▲ 81%</b></span><span>ROCK 292K UNITS · #1 BRAND BY SALES</span><span>ROLL −$2.4M <b class="d">▼</b></span><span>MARKET 1,520K UNITS <b class="u">▲ 29%</b></span><span>M 1,666 · T 1,616 · RISE 1,106 · S 815</span><span>PORBOOM R&amp;D FUNDED $1.41M</span>
 </div></div>
 
-<div class="wrap">
+<div class="wrap" id="top">
 <nav>
 <div class="mark"><i></i>RISE</div>
 <ul><li><a href="#run">Run RISE</a></li><li><a href="#position">Positioning</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#products">Products</a></li><li><a href="#story">Story</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#market">Market</a></li><li><a href="#deck">Presentation</a></li><li><a href="#notes">Notes</a></li><li><a href="#team">Team</a></li></ul>
@@ -510,6 +515,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
   // flip cards
   document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(e){if(e.target.closest('a'))return;f.classList.toggle('on')});f.setAttribute('tabindex','0');f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){f.classList.toggle('on');e.preventDefault();}});});
 })();
+(function(){var b=document.getElementById('totop');if(!b)return;function f(){b.classList.toggle('show',scrollY>500)}addEventListener('scroll',f,{passive:true});f();})();
 </script>
 
 </body></html>
