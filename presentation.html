@@ -1,0 +1,320 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firm RISE — Final Presentation (DRAFT)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0b0b0b;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#frame{width:1920px;height:1080px;position:absolute;left:0;top:0;transform-origin:0 0}
+section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;display:none;overflow:hidden}
+section.active{display:flex}
+:root { --ink:#141414; --paper:#FAFAF8; --muted:#5A5A5A; --rule:#C8C8C4; --band:#EDEDE9; }
+body { font-family:'Inter', Arial, sans-serif; color:var(--ink); }
+section { padding:128px 128px 160px; background:var(--paper); display:flex; flex-direction:column; counter-increment:page; }
+section.dark { background:var(--ink); color:var(--paper); }
+h1, h2, h3 { font-family:'Space Grotesk', Arial, sans-serif; font-weight:600; }
+h1 { font-size:120px; line-height:1.05; }
+h2 { font-size:56px; line-height:1.1; margin-bottom:28px; }
+h3 { font-size:32px; line-height:1.2; margin-bottom:6px; }
+p { font-size:28px; line-height:1.4; }
+ul { font-size:28px; line-height:1.4; padding-left:40px; }
+li { margin:0 0 8px 0; }
+.eyebrow { font-size:24px; letter-spacing:4px; color:var(--muted); margin-bottom:24px; }
+section.dark .eyebrow { color:#BDBDB8; }
+.lead { font-size:40px; line-height:1.35; }
+.muted { color:var(--muted); }
+section.dark .muted { color:#BDBDB8; }
+.draft { position:absolute; left:128px; top:48px; width:400px; font-size:24px; letter-spacing:6px; font-weight:600; color:var(--muted); }
+section.dark .draft { color:#BDBDB8; }
+.foot { position:absolute; left:128px; bottom:64px; width:1664px; display:flex; justify-content:space-between; font-size:24px; color:var(--muted); }
+section.dark .foot { color:#BDBDB8; }
+.foot .num::before { content: counter(page); }
+.stats { display:flex; gap:48px; margin:12px 0 28px 0; }
+.stat { flex:1; border-top:4px solid var(--ink); padding-top:20px; }
+section.dark .stat { border-top-color:var(--paper); }
+.stat .big { font-family:'Space Grotesk', Arial, sans-serif; font-size:80px; font-weight:600; line-height:1; margin-bottom:12px; }
+.stat .lab { font-size:24px; color:var(--muted); }
+section.dark .stat .lab { color:#BDBDB8; }
+table { font-size:26px; width:100%; border-top:3px solid var(--ink); }
+th { text-align:left; padding:12px 20px; }
+td { padding:12px 20px; }
+tr.head { background:var(--band); }
+.cols { display:flex; gap:64px; }
+.col { flex:1; }
+.plain { font-size:26px; line-height:1.4; border-left:6px solid var(--ink); padding:6px 0 6px 28px; margin-top:20px; }
+section.dark .plain { border-left-color:var(--paper); }
+.spacer { flex:1; }
+.fragment { opacity:0; transition:opacity 300ms; }
+.fragment.visible { opacity:1; }
+
+section.dark .foot .num::before, .foot .num::before{content:attr(data-n)}
+#hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:#aaa;font:14px Inter,Arial,sans-serif;background:rgba(0,0,0,.6)}
+#hud button{font:14px Inter,Arial,sans-serif;background:#222;color:#eee;border:1px solid #444;padding:6px 12px;cursor:pointer}
+#hud a{color:#8fd}
+#frame>section{display:none!important}#frame>section.active{display:flex!important}
+</style></head><body>
+<div id="stage"><div id="frame">
+<section id="cover" class="dark" data-transition="fade">
+<p class="draft">DRAFT</p>
+<div class="spacer"></div>
+<p class="eyebrow">DIGITAL MARKSTRAT · MBA 511 / MAX 504 · FALL 2026</p>
+<h1>Firm RISE:<br>how we ran the company</h1>
+<p class="lead muted" style="margin-top:40px">Four rounds, two brands, one winner and one rebuild.</p>
+<div class="spacer"></div>
+<p class="muted" style="font-size:28px">Team Constellation · Daheng Wang · Freddrick Logan · Armando Bocanegra</p>
+<div class="foot"><span>Saturday, December 12, 2026</span><span class="num"></span></div>
+
+</section>
+<section id="who" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">WHO WE ARE</p>
+<h2>One company, two brands, five kinds of customer</h2>
+<div class="cols">
+<div class="col">
+<h3>The market</h3>
+<p>Four firms sell “Sonites,” think consumer gadgets, to five groups: Professionals, Baby Boomers, Gen-X, Millennials, Gen-Z.</p>
+<p style="margin-top:24px">The scoreboard is the Share Price Index. Everyone starts at 1,000. Higher is better.</p>
+</div>
+<div class="col">
+<h3>Our brands</h3>
+<p><b>ROCK</b>: a high-end product aimed at Professionals and Gen-X.</p>
+<p style="margin-top:24px"><b>ROLL</b>: a mid-range product aimed at everyone, which turned out to mean nobody.</p>
+</div>
+</div>
+<div class="foot"><span>Firm RISE · Team Constellation</span><span class="num"></span></div>
+
+</section>
+<section id="start" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">WHERE WE STARTED · PERIOD 0</p>
+<h2>A good product with a fat cost, and a good product nobody wanted</h2>
+<table>
+<tr class="head"><th style="width:34%">Period 0</th><th style="width:33%">ROCK</th><th style="width:33%">ROLL</th></tr>
+<tr><td>Price</td><td>$445</td><td>About $499</td></tr>
+<tr><td>Cost to build one</td><td>$227</td><td>$251</td></tr>
+<tr><td>Who bought it</td><td>Professionals, Gen-X</td><td>Scattered</td></tr>
+<tr><td>Verdict</td><td>Strong, expensive to make</td><td>Expensive, no clear customer</td></tr>
+</table>
+<p class="plain">Starting line: SPI 1,000 · revenue $68M · profit before tax $19.8M</p>
+<div class="foot"><span>Source: Markstrat Period 0 reports</span><span class="num"></span></div>
+
+</section>
+<section id="r1" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">ROUND 1 · THE STUMBLE</p>
+<h2>Everyone’s first round hurts. Ours did too.</h2>
+<div class="stats">
+<div class="stat"><p class="big">797</p><p class="lab">SPI, down from 1,000</p></div>
+<div class="stat"><p class="big">$56M</p><p class="lab">Revenue, down from $68M</p></div>
+<div class="stat"><p class="big">$17.9M</p><p class="lab">Profit before tax</p></div>
+</div>
+<ul>
+<li>We were learning the controls.</li>
+<li>We built too little ROCK and spent too much on ROLL.</li>
+<li>Lesson: the first round punishes everyone. What matters is Round 2.</li>
+</ul>
+<div class="foot"><span>Source: Markstrat Period 1 company dashboard</span><span class="num"></span></div>
+
+</section>
+<section id="r2" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">ROUND 2 · THE FIX</p>
+<h2>Cut the cost, feed the winner</h2>
+<div class="stats">
+<div class="stat"><p class="big">895</p><p class="lab">SPI, up 12%</p></div>
+<div class="stat"><p class="big">$72M</p><p class="lab">Revenue</p></div>
+<div class="stat"><p class="big">222k</p><p class="lab">ROCK units sold, every one we made</p></div>
+</div>
+<ul>
+<li>Paid for R&amp;D projects to cut the manufacturing cost of both products without changing what the customer gets.</li>
+<li>Gave ROCK more factory capacity and more advertising. It sold out.</li>
+<li>ROLL still lost about $1M. We kept it alive while its cost project finished.</li>
+</ul>
+<div class="foot"><span>Source: Markstrat Period 2 reports</span><span class="num"></span></div>
+
+</section>
+<section id="r3" class="dark" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">ROUND 3 · THE BREAKOUT</p>
+<h2>Cost-cutting paid off. ROCK became the #1 brand in the industry.</h2>
+<div class="stats">
+<div class="stat"><p class="big">1,106</p><p class="lab">SPI, up 24%, above the starting line</p></div>
+<div class="stat"><p class="big">$89M</p><p class="lab">Revenue, up 24%</p></div>
+<div class="stat"><p class="big">$40.6M</p><p class="lab">Profit before tax, up 81%</p></div>
+</div>
+<div class="cols">
+<div class="col">
+<h3>ROCK</h3>
+<p>Cost to build fell from $227 to $124. Sold 292,000 units, $124.8M at retail, ahead of all seven rival brands. About $188 profit on every unit.</p>
+</div>
+<div class="col">
+<h3>ROLL</h3>
+<p>9,500 units sold. Lost $2.4M. Still the problem.</p>
+</div>
+</div>
+<div class="foot"><span>Source: Markstrat Period 3 company dashboard and market report</span><span class="num"></span></div>
+
+</section>
+<section id="problem" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">THE PROBLEM WE COULD NOT ADVERTISE OUR WAY OUT OF</p>
+<h2>ROLL made $4 a unit. Every ad dollar was wasted.</h2>
+<div class="stats">
+<div class="stat"><p class="big">$275</p><p class="lab">Cost to build one ROLL at low volume</p></div>
+<div class="stat"><p class="big">$429</p><p class="lab">Shelf price, before the store’s cut</p></div>
+<div class="stat"><p class="big">$4</p><p class="lab">Left for us per unit</p></div>
+</div>
+<ul>
+<li>Research said the buyers most open to ROLL were Baby Boomers, and Boomers do not value the features ROLL is loaded with.</li>
+<li>We were paying to build specs the buyer did not want.</li>
+<li>Decision: stop producing ROLL, cut its budget to near zero, move its salespeople to ROCK, and design a new product for Boomers from scratch.</li>
+</ul>
+<div class="foot"><span>Source: Markstrat semantic scales, consumer panel, production report</span><span class="num"></span></div>
+
+</section>
+<section id="r4" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">ROUND 4 · THE REBUILD</p>
+<h2>Double down on ROCK, pause ROLL, build its replacement</h2>
+<div class="cols">
+<div class="col">
+<h3>ROCK</h3>
+<ul>
+<li>Production up to 330,000 units</li>
+<li>Price held at $445</li>
+<li>Advertising up to $6.3M</li>
+<li>12 more salespeople</li>
+</ul>
+</div>
+<div class="col">
+<h3>ROLL</h3>
+<ul>
+<li>Zero production; sell the last 2,500</li>
+<li>Spend cut to $330k</li>
+</ul>
+<h3 style="margin-top:24px">New product: PORBOOM</h3>
+<ul>
+<li>Fewer features, simpler design, built for Boomers</li>
+<li>Target cost $146 · fully funded $1.41M</li>
+<li>ROLL relaunches on it in Round 5 at about $349</li>
+</ul>
+</div>
+</div>
+<p class="plain">Round 4 result: [SPI __ · revenue $__M · ROCK units __] — add after the round runs</p>
+<div class="foot"><span>Source: Markstrat Round 4 decisions review</span><span class="num"></span></div>
+
+</section>
+<section id="r5" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">ROUND 5 · THE RELAUNCH (DRAFT PLAN)</p>
+<h2>Put ROLL back on sale as a product Boomers actually want</h2>
+<div class="cols">
+<div class="col">
+<h3>ROLL on the new PORBOOM base</h3>
+<ul>
+<li>Price about $349, down from $429</li>
+<li>Cost to build about $146, so roughly $60 profit per unit in specialty stores</li>
+<li>Restart production at about 40,000 units</li>
+<li>Advertising back to about $1.2M, aimed 90% at Baby Boomers</li>
+<li>Salespeople return to specialty stores, where 73% of Boomers shop</li>
+</ul>
+</div>
+<div class="col">
+<h3>ROCK</h3>
+<ul>
+<li>Raise production again if Round 4 sells out</li>
+<li>Hold $445 unless TONE’s $427 price cut starts taking share</li>
+<li>Keep advertising near $6M; Professionals and Gen-X</li>
+</ul>
+<h3 style="margin-top:24px">Watch</h3>
+<ul>
+<li>MOST’s $220 volume play: is it stealing Gen-Z and Millennials from everyone?</li>
+</ul>
+</div>
+</div>
+<p class="plain">Round 5 result: [SPI __ · revenue $__M · ROLL units __] — add after the round runs</p>
+<div class="foot"><span>Draft plan, subject to Round 4 results</span><span class="num"></span></div>
+
+</section>
+<section id="standings" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">WHERE WE STAND · AFTER PERIOD 3</p>
+<h2>Third on share price, second on profit, first brand in the market</h2>
+<table>
+<tr class="head"><th style="width:28%">Firm</th><th style="width:24%">Share Price Index</th><th style="width:24%">Revenue</th><th style="width:24%">Cumulative profit</th></tr>
+<tr><td>M</td><td>1,666</td><td>$90M</td><td>$75M</td></tr>
+<tr><td>T</td><td>1,616</td><td>$115M</td><td>$146M</td></tr>
+<tr><td><b>RISE (us)</b></td><td><b>1,106</b></td><td><b>$89M</b></td><td><b>$101M</b></td></tr>
+<tr><td>S</td><td>815</td><td>$40M</td><td>$61M</td></tr>
+</table>
+<p class="plain">T has the biggest head start. M made a big volume bet last period with a $220 product. Our way up is a profitable ROLL on top of a dominant ROCK. [Update after Rounds 4 and 5.]</p>
+<div class="foot"><span>Source: Markstrat industry dashboard, Period 3</span><span class="num"></span></div>
+
+</section>
+<section id="lessons" class="dark" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">WHAT WE LEARNED</p>
+<h2>Five lessons we would give a team starting Round 1 tomorrow</h2>
+<ul style="font-size:30px">
+<li><b>Cost is strategy.</b> The R&amp;D cost projects did more for us than any ad budget.</li>
+<li><b>Feed the winner.</b> A sold-out brand is a signal to build more, not to raise price.</li>
+<li><b>Kill or rebuild, don’t nurse.</b> We kept ROLL alive two rounds too long.</li>
+<li><b>Match the product to the buyer.</b> ROLL failed because we sold specs, not what Boomers value.</li>
+<li><b>Read the research before you decide.</b> The semantic scales and consumer panel told us exactly where ROLL was off.</li>
+</ul>
+<div class="foot"><span>Firm RISE · Team Constellation</span><span class="num"></span></div>
+
+</section>
+<section id="future" data-transition="fade">
+<p class="draft">DRAFT</p>
+<p class="eyebrow">IF THE GAME WENT ON · ROUNDS 6 AND BEYOND</p>
+<h2>What we would do with more rounds</h2>
+<div class="cols">
+<div class="col">
+<h3>Protect ROCK</h3>
+<ul>
+<li>Second cost-reduction project to keep margin ahead of TONE</li>
+<li>Add capacity before competitors catch up on price</li>
+</ul>
+<h3 style="margin-top:24px">Grow ROLL</h3>
+<ul>
+<li>If the Boomer relaunch works, scale it; if not, retire the name</li>
+</ul>
+</div>
+<div class="col">
+<h3>Enter the gap</h3>
+<ul>
+<li>Gen-Z is 28% of the market and nobody serves them well at a mid price</li>
+<li>A third brand aimed at Gen-Z and Millennials, built from research, not guesswork</li>
+</ul>
+<h3 style="margin-top:24px">Consider Vodites</h3>
+<ul>
+<li>The second market opens later in the game; first mover there is a long-term SPI play</li>
+</ul>
+</div>
+</div>
+<div class="foot"><span>Draft; for discussion</span><span class="num"></span></div>
+
+</section>
+<section id="questions" class="dark">
+<p class="draft">DRAFT</p>
+<div class="spacer"></div>
+<h1>Questions</h1>
+<p class="lead muted" style="margin-top:40px">Why didn’t you drop ROLL earlier? · Why hold ROCK at $445 when TONE cut to $427? · What would you do differently?</p>
+<div class="spacer"></div>
+<p class="muted" style="font-size:28px">Team Constellation · Daheng Wang · Freddrick Logan · Armando Bocanegra</p>
+<div class="foot"><span>Firm RISE · MBA 511 / MAX 504</span><span class="num"></span></div>
+
+</section>
+</div></div>
+<div id="hud"><span><button id="p">◀ Prev</button> <button id="n">Next ▶</button> &nbsp; ← → or space · F for fullscreen</span><span id="c"></span><span><a href="index.html">← Back to the RISE site</a></span></div>
+<script>
+const S=[...document.querySelectorAll('#frame>section')];let i=0;
+const h=location.hash.match(/slide-(\d+)/);if(h)i=Math.min(S.length-1,Math.max(0,+h[1]-1));
+S.forEach((s,k)=>{const n=s.querySelector('.foot .num');if(n)n.setAttribute('data-n',k+1);});
+function show(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('c').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#slide-'+(i+1));}
+function fit(){const sc=Math.min(innerWidth/1920,(innerHeight-44)/1080);const f=document.getElementById('frame');f.style.transform='scale('+sc+')';f.style.left=((innerWidth-1920*sc)/2)+'px';f.style.top=((innerHeight-44-1080*sc)/2)+'px';}
+addEventListener('hashchange',()=>{const h=location.hash.match(/slide-(\d+)/);if(h)show(+h[1]-1);});addEventListener('resize',fit);fit();show(i);
+document.getElementById('p').onclick=()=>show(i-1);document.getElementById('n').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){show(i+1);e.preventDefault();}if(['ArrowLeft','PageUp'].includes(e.key)){show(i-1);e.preventDefault();}if(e.key==='f'||e.key==='F'){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});}});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a'))return;show(e.clientX>innerWidth/2?i+1:i-1);});
+</script></body></html>
