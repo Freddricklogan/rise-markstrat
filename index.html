@@ -562,12 +562,11 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
   var F=document.getElementById('film');if(!F)return;var frames=F.querySelectorAll('.frame'),i=0,t=null,DUR=[5200,5200,5600,7000,99999];
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go(n){i=n;frames.forEach(function(f,k){f.classList.toggle('on',k===n)});document.getElementById('fnext').style.display=n===frames.length-1?'none':'';document.getElementById('fbar').style.width=((n+1)/frames.length*100)+'%';clearTimeout(t);if(n<frames.length-1&&!reduce)t=setTimeout(function(){go(n+1)},DUR[n]);}
-  function close(){clearTimeout(t);F.hidden=true;try{localStorage.setItem('rise-film-seen','1')}catch(e){}}
+  function close(){clearTimeout(t);F.hidden=true;}
   document.getElementById('fskip').addEventListener('click',close);document.getElementById('fnext').addEventListener('click',function(){go(Math.min(i+1,frames.length-1))});document.getElementById('fenter').addEventListener('click',function(e){e.preventDefault();close()});
   F.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='ArrowRight')go(Math.min(i+1,frames.length-1));});
   var rp=document.getElementById('freplay');if(rp)rp.addEventListener('click',function(e){e.preventDefault();F.hidden=false;go(0);});
-  var seen=false;try{seen=localStorage.getItem('rise-film-seen')==='1'}catch(e){}
-  if(seen)F.hidden=true;else go(0);
+  go(0);
 })();
 </script>
 
