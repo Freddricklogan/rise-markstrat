@@ -79,7 +79,131 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .foot{padding-block:24px;border-top:1px solid var(--line);color:var(--fg2);font-size:13px}
 @media (max-width:900px){.app{grid-template-columns:1fr}.rail{position:static}.grid2{grid-template-columns:1fr}.segs{grid-template-columns:repeat(5,1fr)}}
 @media (prefers-reduced-motion:reduce){.budget .bar i{transition:none}}
-</style></head><body>
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:20;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.intro[hidden]{display:none}
+.intro .card{width:min(880px,100%);display:grid;gap:18px}
+.intro .stage{position:relative;aspect-ratio:16/8;max-width:100%;background:#0B0E0B;border:1px solid #2A302A;overflow:hidden}
+.intro .scene{position:absolute;inset:0;display:none}
+.intro .scene.on{display:block}
+.intro .cap{font:500 12px var(--mono);letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+.intro h2{font-size:clamp(22px,3vw,32px);color:var(--bg)}
+.intro p{color:#BFC6BC;font-size:15px;max-width:60ch}
+.intro .ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.intro .dots{display:flex;gap:6px;margin-left:auto}
+.intro .dots i{width:8px;height:8px;border-radius:50%;background:#3A423A}
+.intro .dots i.on{background:var(--accent)}
+.intro .btn{color:var(--bg);border-color:var(--bg)}
+.intro .btn.primary{color:var(--accent-ink);border-color:var(--accent)}
+.intro svg{width:100%;height:100%;display:block}
+@keyframes drawin{to{stroke-dashoffset:0}}
+@keyframes popin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes rise{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes knob{0%{transform:translateX(0)}45%{transform:translateX(150px)}60%{transform:translateX(150px)}100%{transform:translateX(150px)}}
+@keyframes cursor{0%{transform:translate(0,0)}20%{transform:translate(0,0)}45%{transform:translate(150px,0)}100%{transform:translate(150px,0)}}
+@keyframes count{from{opacity:.2}to{opacity:1}}
+@keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+.scene.on .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:drawin 1.8s ease-out forwards}
+.scene.on .pop{transform-origin:center;animation:popin .5s cubic-bezier(.2,.8,.2,1) both}
+.scene.on .up{animation:rise .6s ease-out both}
+.scene.on .bar{transform-origin:left;animation:bar 1s ease-out both}
+.scene.on .knob{animation:knob 3s ease-in-out infinite}
+.scene.on .cur{animation:cursor 3s ease-in-out infinite}
+.scene.on .glow{animation:glow 1.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.scene.on .draw{stroke-dashoffset:0;animation:none}.scene.on .pop,.scene.on .up,.scene.on .bar,.scene.on .knob,.scene.on .cur,.scene.on .glow{animation:none}}
+</style>
+
+
+<div class="intro" id="intro">
+<div class="card">
+<div class="stage">
+<!-- Scene 1: the products -->
+<div class="scene on" id="sc1">
+<svg viewBox="0 0 960 480" aria-label="ROCK and ROLL, the two products, drawn as simple devices">
+<text x="60" y="60" font-family="IBM Plex Mono" font-size="13" fill="#4FC487" letter-spacing="3">THE PRODUCTS</text>
+<!-- ROCK -->
+<g transform="translate(120,110)">
+<rect class="draw" x="0" y="0" width="300" height="200" rx="18" fill="none" stroke="#4FC487" stroke-width="3"/>
+<rect class="draw" x="18" y="18" width="264" height="150" rx="8" fill="none" stroke="#4FC487" stroke-width="2" style="animation-delay:.3s"/>
+<circle class="pop" cx="150" cy="185" r="6" fill="#4FC487" style="animation-delay:1.2s"/>
+<g class="up" style="animation-delay:1.3s">
+<rect x="40" y="60" width="80" height="12" fill="#4FC487" class="bar" style="animation-delay:1.4s"/><rect x="40" y="82" width="140" height="12" fill="#4FC487" class="bar" style="animation-delay:1.6s"/><rect x="40" y="104" width="200" height="12" fill="#4FC487" class="bar" style="animation-delay:1.8s"/>
+<text x="40" y="140" font-family="IBM Plex Mono" font-size="11" fill="#BFC6BC">14 features · 89 h · 33" · 76 GFlops</text>
+</g>
+<text class="up" x="0" y="250" font-family="Space Grotesk" font-weight="700" font-size="40" fill="#EEF1EA" style="animation-delay:1s">ROCK</text>
+<text class="up" x="0" y="280" font-family="IBM Plex Sans" font-size="15" fill="#BFC6BC" style="animation-delay:1.2s">$445 · #1 brand by sales · for Professionals and Gen-X</text>
+</g>
+<!-- ROLL -->
+<g transform="translate(560,150)">
+<rect class="draw" x="0" y="0" width="220" height="150" rx="14" fill="none" stroke="#EEF1EA" stroke-width="3" style="animation-delay:.6s"/>
+<rect class="draw" x="14" y="14" width="192" height="108" rx="6" fill="none" stroke="#EEF1EA" stroke-width="2" style="animation-delay:.9s"/>
+<circle class="pop" cx="110" cy="137" r="5" fill="#EEF1EA" style="animation-delay:1.6s"/>
+<g class="up" style="animation-delay:1.8s">
+<rect x="30" y="45" width="40" height="10" fill="#EEF1EA" class="bar" style="animation-delay:1.9s"/><rect x="30" y="63" width="90" height="10" fill="#EEF1EA" class="bar" style="animation-delay:2.1s"/><rect x="30" y="81" width="130" height="10" fill="#EEF1EA" class="bar" style="animation-delay:2.3s"/>
+<text x="30" y="110" font-family="IBM Plex Mono" font-size="10" fill="#BFC6BC">5 features · 60 h · 32" · 80 GFlops</text>
+</g>
+<text class="up" x="0" y="200" font-family="Space Grotesk" font-weight="700" font-size="34" fill="#EEF1EA" style="animation-delay:1.5s">ROLL</text>
+<text class="up" x="0" y="228" font-family="IBM Plex Sans" font-size="14" fill="#BFC6BC" style="animation-delay:1.7s">$349 · rebuilt for Baby Boomers · cost $150</text>
+</g>
+</svg>
+</div>
+<!-- Scene 2: the story -->
+<div class="scene" id="sc2">
+<svg viewBox="0 0 960 480" aria-label="Share price index rising from 797 to 1,553 over five rounds">
+<text x="60" y="60" font-family="IBM Plex Mono" font-size="13" fill="#4FC487" letter-spacing="3">THE STORY · SHARE PRICE INDEX</text>
+<line x1="80" y1="400" x2="900" y2="400" stroke="#3A423A"/><line x1="80" y1="400" x2="80" y2="90" stroke="#3A423A"/>
+<line x1="80" y1="330" x2="900" y2="330" stroke="#2A302A" stroke-dasharray="4 6"/><text x="86" y="325" font-family="IBM Plex Mono" font-size="11" fill="#6B736A">1,000 = starting line</text>
+<!-- y = 400 - (spi-600)*0.3 -->
+<polyline class="draw" fill="none" stroke="#4FC487" stroke-width="5" stroke-linejoin="round" points="150,341 300,311.5 450,248 600,204 750,114"/>
+<g class="pop" style="animation-delay:.2s"><circle cx="150" cy="341" r="8" fill="#0B0E0B" stroke="#E07A62" stroke-width="3"/><text x="150" y="372" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="18" fill="#EEF1EA">797</text><text x="150" y="430" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="#BFC6BC">R1 · the stumble</text></g>
+<g class="pop" style="animation-delay:.6s"><circle cx="300" cy="311.5" r="8" fill="#0B0E0B" stroke="#4FC487" stroke-width="3"/><text x="300" y="290" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="18" fill="#EEF1EA">895</text><text x="300" y="430" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="#BFC6BC">R2 · cut the cost</text></g>
+<g class="pop" style="animation-delay:1s"><circle cx="450" cy="248" r="8" fill="#0B0E0B" stroke="#4FC487" stroke-width="3"/><text x="450" y="226" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="18" fill="#EEF1EA">1,106</text><text x="450" y="430" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="#BFC6BC">R3 · ROCK is #1</text></g>
+<g class="pop" style="animation-delay:1.4s"><circle cx="600" cy="204" r="8" fill="#0B0E0B" stroke="#4FC487" stroke-width="3"/><text x="600" y="182" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="18" fill="#EEF1EA">1,252</text><text x="600" y="430" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="#BFC6BC">R4 · pause ROLL</text></g>
+<g class="pop" style="animation-delay:1.8s"><circle cx="750" cy="114" r="11" fill="#4FC487"/><text x="750" y="90" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="24" fill="#EEF1EA">1,553</text><text x="750" y="430" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="#BFC6BC">R5 · relaunch</text></g>
+<g class="up" style="animation-delay:2.2s"><text x="880" y="150" text-anchor="end" font-family="IBM Plex Mono" font-size="12" fill="#BFC6BC">Revenue $56M → $147M</text><text x="880" y="172" text-anchor="end" font-family="IBM Plex Mono" font-size="12" fill="#BFC6BC">Profit $18M → $87M</text></g>
+</svg>
+</div>
+<!-- Scene 3: how to use -->
+<div class="scene" id="sc3">
+<svg viewBox="0 0 960 480" aria-label="Animated demonstration: moving the price slider changes the projected results">
+<text x="60" y="60" font-family="IBM Plex Mono" font-size="13" fill="#4FC487" letter-spacing="3">HOW TO USE IT</text>
+<!-- lever panel -->
+<rect x="60" y="100" width="480" height="300" rx="4" fill="#121412" stroke="#2A302A"/>
+<text x="84" y="140" font-family="Space Grotesk" font-weight="600" font-size="18" fill="#EEF1EA">ROCK · Price</text>
+<rect x="84" y="170" width="430" height="6" fill="#2A302A"/>
+<rect x="84" y="170" width="180" height="6" fill="#4FC487"/>
+<circle class="knob" cx="260" cy="173" r="11" fill="#4FC487"/>
+<text x="84" y="220" font-family="Space Grotesk" font-weight="600" font-size="18" fill="#EEF1EA">Production</text>
+<rect x="84" y="250" width="430" height="6" fill="#2A302A"/><rect x="84" y="250" width="300" height="6" fill="#4FC487"/><circle cx="384" cy="253" r="11" fill="#4FC487"/>
+<text x="84" y="300" font-family="Space Grotesk" font-weight="600" font-size="18" fill="#EEF1EA">Advertising</text>
+<rect x="84" y="330" width="430" height="6" fill="#2A302A"/><rect x="84" y="330" width="250" height="6" fill="#4FC487"/><circle cx="334" cy="333" r="11" fill="#4FC487"/>
+<!-- cursor -->
+<g class="cur"><path d="M258 178 l0 26 l6 -5 l5 11 l5 -2 l-5 -11 l8 -1 z" fill="#EEF1EA" stroke="#0B0E0B" stroke-width="1.5"/></g>
+<!-- results -->
+<rect x="580" y="100" width="320" height="300" rx="4" fill="#121412" stroke="#2A302A"/>
+<text x="604" y="135" font-family="IBM Plex Mono" font-size="11" fill="#6B736A" letter-spacing="2">RESULTS · UPDATE LIVE</text>
+<text x="604" y="190" font-family="Space Grotesk" font-weight="700" font-size="34" fill="#EEF1EA">$90.5M</text><text x="604" y="212" font-family="IBM Plex Sans" font-size="13" fill="#BFC6BC">contribution</text>
+<text class="glow" x="604" y="268" font-family="Space Grotesk" font-weight="700" font-size="34" fill="#4FC487">1,639</text><text x="604" y="290" font-family="IBM Plex Sans" font-size="13" fill="#BFC6BC">projected SPI</text>
+<rect x="604" y="320" width="272" height="56" fill="#0B0E0B" stroke="#E0B254"/><text x="616" y="343" font-family="IBM Plex Sans" font-size="12" fill="#E0B254">Coach: ROCK sells out — 12k customers</text><text x="616" y="361" font-family="IBM Plex Sans" font-size="12" fill="#E0B254">walked away. Raise production.</text>
+<text x="60" y="450" font-family="IBM Plex Sans" font-size="14" fill="#BFC6BC">Move any slider → watch the rail. Stay inside the $17.2M budget. Beat $86.7M.</text>
+</svg>
+</div>
+</div>
+<div>
+<p class="cap" id="icap">1 of 3 · The products</p>
+<h2 id="ih">Two products, one company</h2>
+<p id="ip">ROCK is the premium Sonite and the best-selling brand in the whole market. ROLL was rebuilt from scratch on a low-cost platform aimed at Baby Boomers.</p>
+</div>
+<div class="ctrls">
+<button class="btn" id="iskip">Skip intro</button>
+<button class="btn primary" id="inext">Next →</button>
+<div class="dots"><i class="on"></i><i></i><i></i></div>
+</div>
+</div>
+</div>
+
 <div class="draft">DRAFT</div>
 <div class="wrap">
 <nav>
@@ -88,6 +212,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 <button class="btn small" data-preset="r5">Load our Round 5</button>
 <button class="btn small" data-preset="r6">Load our Round 6 plan</button>
 <button class="btn small" id="reset">Reset</button>
+<button class="btn small" id="replay">▶ Intro</button>
 <button class="btn small primary" id="save">Save my plan</button>
 </div>
 </nav>
@@ -187,6 +312,22 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 </div>
 
 <script>
+(function(){
+  var I=document.getElementById('intro'),step=0;
+  var S=[['1 of 3 · The products','Two products, one company','ROCK is the premium Sonite and the best-selling brand in the whole market. ROLL was rebuilt from scratch on a low-cost platform aimed at Baby Boomers.'],
+         ['2 of 3 · The story','From 797 to 1,553 in five rounds','We stumbled in Round 1, cut costs in Round 2, took the #1 brand spot in Round 3, paused the money-loser in Round 4 and relaunched it in Round 5. Profit went from $18M to $87M a round.'],
+         ['3 of 3 · How to use it','Now you run the company','Set price, production, advertising, targeting, sales force and R&D for Round 6. Every move updates the results rail on the right. Stay inside the $17.2M budget and try to beat our $86.7M contribution. Load our real Round 5 or Round 6 plan from the top bar to compare.']];
+  function show(n){step=n;document.querySelectorAll('.intro .scene').forEach(function(x,i){x.classList.toggle('on',i===n)});document.querySelectorAll('.intro .dots i').forEach(function(x,i){x.classList.toggle('on',i===n)});
+    document.getElementById('icap').textContent=S[n][0];document.getElementById('ih').textContent=S[n][1];document.getElementById('ip').textContent=S[n][2];document.getElementById('inext').textContent=n<2?'Next →':'Start planning →';}
+  function close(){I.hidden=true;try{localStorage.setItem('rise-intro-seen','1')}catch(e){}}
+  document.getElementById('inext').addEventListener('click',function(){if(step<2)show(step+1);else close();});
+  document.getElementById('iskip').addEventListener('click',close);
+  document.getElementById('replay').addEventListener('click',function(){I.hidden=false;show(0);});
+  var seen=false;try{seen=localStorage.getItem('rise-intro-seen')==='1'}catch(e){}
+  if(seen)I.hidden=true;else show(0);
+  document.addEventListener('keydown',function(e){if(I.hidden)return;if(e.key==='ArrowRight'||e.key==='Enter'){document.getElementById('inext').click()}if(e.key==='Escape')close();});
+})();
+
 (function(){
   var SEG=['Professionals','Baby Boomers','Gen-X','Millennials','Gen-Z'];
   var SEGSHORT=['Pros','Boomers','Gen-X','Millen.','Gen-Z'];
