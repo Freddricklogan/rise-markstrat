@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RISE Final Strategy Report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a readable document page, one column of running text with full-width tables, matching the professor's template sections. */
+:root{--bg:#F6F7F4;--bg2:#ECEEE8;--fg:#121412;--fg2:#4C524B;--line:#D4D8CF;--accent:#1E7F4F;--accent-ink:#fff;--display:'Space Grotesk',Arial,sans-serif;--body:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono',Courier New,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F120F;--bg2:#171B17;--fg:#EEF1EA;--fg2:#A9B1A6;--line:#2A302A;--accent:#4FC487;--accent-ink:#0B150F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F120F;--bg2:#171B17;--fg:#EEF1EA;--fg2:#A9B1A6;--line:#2A302A;--accent:#4FC487;--accent-ink:#0B150F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.mark{font:700 24px/1 var(--display);letter-spacing:-1px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.mark i{display:inline-block;width:14px;height:24px;background:var(--accent);clip-path:polygon(0 100%,100% 0,100% 100%)}
+nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;font-size:14px;flex-wrap:wrap}
+nav a{color:var(--fg2);text-decoration:none}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1px}
+h2{font-size:26px;margin:48px 0 10px;padding-top:18px;border-top:2px solid var(--fg)}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.meta{color:var(--fg2);font-size:15px;margin-top:8px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin:28px 0 12px}
+.draft{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));font:600 12px/1 var(--mono);letter-spacing:3px;padding:8px 12px;border:1px solid var(--fg);background:var(--bg);z-index:5}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 18px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--fg2);background:var(--bg2)}
+.tbl{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+.callout{border-left:4px solid var(--accent);padding:8px 16px;background:var(--bg2);margin:14px 0}
+.sig{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--fg2);font-size:14px}
+.toc{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:14px}
+.toc a{border:1px solid var(--line);padding:5px 10px;text-decoration:none;color:var(--fg)}
+.totop{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:6;font:500 13px var(--body);padding:10px 16px;background:var(--fg);color:var(--bg);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .25s}
+.totop.show{opacity:1;pointer-events:auto}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="draft">DRAFT</div>
+<a class="totop" id="totop" href="#top">↑ Top</a>
+<div class="wrap" id="top">
+<nav><a class="mark" href="index.html"><i></i>RISE</a><ul><li><a href="index.html">Site</a></li><li><a href="presentation.html">Slides</a></li><li><a href="plan.html">Plan Builder</a></li></ul></nav>
+
+<header style="padding-top:36px">
+<p class="eyebrow">MBA 511 — Marketing Strategy · Digital Markstrat Simulation</p>
+<h1>Final Marketing Strategy</h1>
+<p class="meta">Team Constellation · Company RISE · Industry Constellation<br>Members: Daheng Wang, Freddrick Logan, Armando Bocanegra<br>Covers Periods 1–5; Period 6 results to be added when the round runs. Figures in $M unless stated; units in thousands.</p>
+<div class="toc"><a href="#s1">1 Performance</a><a href="#s2">2 Evolution</a><a href="#s3">3 Customer value</a><a href="#s4">4 Marketing mix</a><a href="#s5">5 Coherence &amp; lessons</a><a href="#s6">6 Future strategy</a></div>
+</header>
+
+<h2 id="s1">1. Company performance</h2>
+<p>Our initial strategy was submitted after Period 1 results. The comparison below runs from that point to the end of Period 5, Sonites market, both brands.</p>
+<div class="tbl"><table>
+<tr><th>Measure</th><th>Initial (P1)</th><th>Final (P5)</th><th>Final competitive position</th></tr>
+<tr><td>Share Price Index (SPI)</td><td class="num">797</td><td class="num">1,553</td><td>4th of 4 (M 2,450 · S 1,781 · T 1,602)</td></tr>
+<tr><td>Sales revenue</td><td class="num">$56.2M</td><td class="num">$146.6M</td><td>2nd of 4 in P5 (M $154M)</td></tr>
+<tr><td>Earnings before taxes</td><td class="num">$17.9M</td><td class="num">$86.7M</td><td>1st of 4 in P5; cumulative $244M, 2nd (T $249M)</td></tr>
+<tr><td>Market share (unit / value)</td><td class="num">17.2% / 23.8%</td><td class="num">21.0% / 26.6%</td><td>3rd / 2nd of 4</td></tr>
+<tr><td>Brand contribution (ROCK / ROLL)</td><td class="num">$18.0M / $0.5M</td><td class="num">$88.5M / −$1.3M</td><td>ROCK: #1 brand in the industry by retail sales ($205M)</td></tr>
+</table></div>
+<h3>Two achievements, two shortfalls, and their causes</h3>
+<p><b>Achievement 1: ROCK became the industry’s most valuable brand.</b> Retail sales rose from $82M (P1) to $205M (P5), a 29% value share, while TONE, the brand that attacked us on price in Period 1, fell from $140M to $67M. Cause: ROCK was already the closest product to the Professionals and Gen-X ideal points; once price perception was corrected to $445 and advertising weight restored, fit beat price. <b>Achievement 2: cost leadership.</b> Two cost-reduction projects (POROCKCRP2, POROLLCRP2, P2) plus volume took ROCK’s unit transfer cost from $227 to $96. Cause: a deliberate P2 trade-off to accept lower earnings for lower costs in every later period; EBT nearly doubled in P3 when the projects landed.</p>
+<p><b>Shortfall 1: capacity.</b> ROCK sold out in P3 (292k), P4 and P5 (480k against a 400k plan). Each time the production report recorded lost sales. Cause: we planned production from last period’s sales plus a margin, not from demand signals (purchase intent, awareness, market growth) that pointed higher. <b>Shortfall 2: ROLL.</b> Contribution of $0.5M, −$1.1M, −$2.4M, −$0.4M and −$1.3M across P1–P5. Cause: the initial assumption that Baby Boomers would accept a repriced version of the original high-spec product; they did not, and the redesign (PORBOOM) only reached market in P5.</p>
+<h3>Strategy versus market conditions</h3>
+<p>The Sonites market grew from 980k to 2,294k units over the five periods, which lifted every firm. Market conditions explain perhaps a third of our revenue growth; the rest is share and price. Our value share rose from 24% to 27% while unit share stayed near 20%, which means we grew faster than the market in dollars at a stable premium price, the signature of a positioning that held. Our SPI shortfall against M and S is largely cumulative: they banked contribution in P2–P3 while we invested in cost reduction, and M then captured the volume segments and part of the new Vodites market, which we have not entered.</p>
+
+<h2 id="s2">2. Evolution of marketing strategy</h2>
+<div class="tbl"><table>
+<tr><th>Decision</th><th>Initial strategy</th><th>Final strategy</th><th>Reason / evidence</th></tr>
+<tr><td>Target segments</td><td>Professionals and Gen-X (ROCK); Baby Boomers (ROLL)</td><td>Unchanged</td><td>Segment choice held: ROCK’s share in both targets rose each period.</td></tr>
+<tr><td>Brand portfolio</td><td>Two brands on original platforms</td><td>ROCK on POROCKCRP2; ROLL rebuilt on PORBOOM</td><td>Old ROLL earned $4 a unit at $429 (P3 production report).</td></tr>
+<tr><td>Positioning</td><td>ROCK premium all-rounder; ROLL “power and big display at a fair price”</td><td>ROCK unchanged; ROLL “simple, low-cost Boomer product”</td><td>Semantic scales P3: ROLL price 6.2 vs. Boomer ideal 3.7; features 13 vs. ideal 4.6.</td></tr>
+<tr><td>Product / R&amp;D</td><td>Cost reduction on both platforms</td><td>Cost reduction delivered; new Boomer platform; second ROCK cost project planned P6</td><td>ROCK cost $227 → $96; PORBOOM base $150.</td></tr>
+<tr><td>Pricing</td><td>ROCK $495 → $445; ROLL $550 → ~$400–430</td><td>ROCK held at $445 (P6: $455); ROLL $349, then $329</td><td>ROCK value share rose with no further cut while TONE cut twice and lost share.</td></tr>
+<tr><td>Distribution</td><td>Specialty first, grow online, no hiring</td><td>Same; 12 reps moved from ROLL to ROCK in P4</td><td>About two-thirds of ROCK volume in specialty; no hiring costs incurred.</td></tr>
+<tr><td>Promotion</td><td>ROCK to ~$8M, Pros 60 / Gen-X 40; ROLL ~$1M at Boomers</td><td>ROCK $6.5M, Pros 55 / Gen-X 45; ROLL cut to $0.3M in P4, $1M at relaunch</td><td>ROCK awareness and intent rose each period; old-ROLL advertising showed no intent gain.</td></tr>
+<tr><td>Resource allocation</td><td>~$1.6M R&amp;D + doubled media in P2</td><td>Capacity first; R&amp;D $1.4M (PORBOOM, P4); media second</td><td>Three consecutive sell-outs made production the binding constraint.</td></tr>
+</table></div>
+<h3>Three consequential decisions</h3>
+<div class="tbl"><table>
+<tr><th>Decision and trigger</th><th>Rationale</th><th>Intended vs. actual outcome</th><th>Hindsight</th></tr>
+<tr><td><b>1. Cost-reduction R&amp;D on both platforms (P2).</b> Trigger: TONE’s price attack and ROCK’s $227 cost (51% of price).</td><td>Lower cost protects margin under price pressure and funds advertising; SPI rewards cumulative profit, so an early investment compounds.</td><td>Intended: base cost $157 / $164. Actual: $177 / $185 base, $96 actual for ROCK with volume. EBT $22M → $41M in P3.</td><td>Repeat without hesitation. The single highest-return decision we made.</td></tr>
+<tr><td><b>2. Pause ROLL and design PORBOOM (P4).</b> Trigger: $4 margin per unit and Boomer intent of 10% vs. TOPS 45%.</td><td>The product, not the price, was wrong for the segment; a low-feature, low-cost platform fits the Boomer ideal profile.</td><td>Intended: relaunch at ~$349 with ~$60 margin. Actual: relaunched P5, 14k sold, −$1.3M; awareness is the remaining gap.</td><td>Right decision, one period late. Our own early-warning signal (inventory &gt;10k by P2) fired in P2.</td></tr>
+<tr><td><b>3. Hold ROCK at $445 while under-building capacity (P3–P5).</b> Trigger: TONE cut to $427 then $415.</td><td>Fit, not price, drove preference; a price war would have given up margin we did not need to give up.</td><td>Intended: hold share and margin. Actual: share and margin held, but sell-outs in three periods lost sales we had paid to create.</td><td>Hold the price; build 20–30% more. We planned production from last period, not from demand.</td></tr>
+</table></div>
+<h3>Disciplined learning or short-term reaction?</h3>
+<p>Mostly disciplined. Our initial report named two assumptions and two early-warning signals. Assumption 1 (the ROCK gap is perception, not product) was confirmed by P3 and we kept the product unchanged. Assumption 2 (Boomers would accept a repriced ROLL) was rejected by P2 evidence; the warning signal fired on schedule and we acted in P4 rather than P3. That one-period lag is the only clear case of reaction over learning, and it cost roughly $3M in advertising and contribution.</p>
+
+<h2 id="s3">3. Customer value and competitive advantage</h2>
+<div class="tbl"><table>
+<tr><th>Brand</th><th>Target segment(s)</th><th>Value proposition</th><th>Main rival(s)</th><th>Evidence of advantage / disadvantage</th></tr>
+<tr><td><b>ROCK</b></td><td>Professionals, Gen-X</td><td>The complete premium Sonite: best design, battery and display in the segment at $445</td><td>TONE ($415), MOOD ($422), SOON ($413)</td><td>Advantage. $205M retail sales vs. TONE $67M; 480k units sold out; $194 margin per unit; sits on both target ideal points on the perceptual map.</td></tr>
+<tr><td><b>ROLL</b> (PORBOOM)</td><td>Baby Boomers</td><td>Simple, powerful, big screen at $349</td><td>TOPS ($328, 136k units)</td><td>Disadvantage so far. 14k units, −$1.3M in relaunch period; product now matches Boomer ideals but awareness and specialty coverage trail TOPS.</td></tr>
+<tr><td>Additional brand</td><td>None</td><td>Deliberately no Gen-Z / Millennial brand</td><td>MOST ($212, 633k units)</td><td>MOST owns the volume segments at 47% cost-to-price; we chose not to compete there.</td></tr>
+</table></div>
+<h3>Which segments proved attractive</h3>
+<p>Professionals and Gen-X are 40% of units and the majority of industry dollars; they pay premium prices and reward product fit. Both proved as attractive as our initial analysis assumed. Baby Boomers (14% of units, 73% specialty-store shoppers) are attractive for a low-cost focused product but are already served by TOPS, so entry costs more awareness spend than we budgeted. Gen-Z and Millennials (46% of units) grew fastest but at $212–281 prices and 41–47% cost-to-price ratios; MOST and SOLO earn volume there, not margin.</p>
+<h3>Strongest advantage and its sustainability</h3>
+<p>ROCK. Its advantage is a combination that competitors have not matched: the best fit to two segments’ ideal points and the lowest unit cost in the premium tier ($96 against base costs of $160–183 for MOOD, TONE and TOPS). The fit is sustainable as long as we keep the product on the ideal point as segment ideals drift; the cost lead is sustainable for two to three periods and then needs a second cost project, which we are funding in P6. The threat is not price, which TONE proved does not work against us, but new entrants (MOOD, SOON) crowding the premium position with similar specs.</p>
+
+<h2 id="s4">4. Marketing mix effectiveness</h2>
+<div class="tbl"><table>
+<tr><th>Decision</th><th>Evaluation focus</th><th>Assessment and evidence</th></tr>
+<tr><td>Product</td><td>Portfolio, innovation and R&amp;D fit with needs</td><td><b>Most effective decision in the simulation:</b> cost-reduction projects (P2) and the PORBOOM redesign (P4). ROCK’s spec was never changed and never needed to be. <b>Least effective:</b> leaving ROLL on a 13-feature platform for three periods in a segment whose feature ideal is 4.6.</td></tr>
+<tr><td>Price</td><td>Customer value, competitiveness and profitability</td><td>ROCK $445 from P2 onward: value share 24% → 29% with no further cuts, while TONE cut twice and lost $73M of sales. ROLL at $429 was uncompetitive against TOPS at $328–334; $349 on the new platform is right.</td></tr>
+<tr><td>Place</td><td>Availability in preferred channels</td><td>Specialty stores carry about two-thirds of ROCK volume and are where Boomers shop; 60 of 72 reps on ROCK by P5, reallocated rather than hired. Online spend kept at $250k. Weakness: ROLL’s nine specialty reps are too few to build Boomer coverage against TOPS.</td></tr>
+<tr><td>Promotion</td><td>Communication and purchase behavior</td><td>ROCK: $6.5M at Professionals 55 / Gen-X 45 raised awareness and intent every period and supported a stable premium. Old ROLL: ~$3M over P1–P3 produced 10% Boomer intent; wasted. Perceptual objective (price → 4.0) used only in P5.</td></tr>
+</table></div>
+<p><b>How the four Ps reinforced one another.</b> For ROCK they did: a superior product justified a premium price, specialty and online distribution put it where Professionals and Gen-X shop, and advertising aimed at those two segments reinforced the premium. Cost reduction let all four run at once without sacrificing contribution. For the old ROLL they did not: a premium-spec product carried a mid price into a value-seeking segment and advertising amplified the mismatch.</p>
+
+<h2 id="s5">5. Strategic coherence, assumptions and lessons</h2>
+<p><b>Strong coherence: ROCK.</b> Opportunity (premium segments reward fit), capability (best-fit platform, lowest cost), STP (two segments, one position), four Ps (product, $445, specialty, targeted media) and resource allocation (83% of reps, 87% of advertising) all point the same way. <b>Drift: ROLL in P2–P3.</b> We kept spending on a product the research had already disqualified, hoping a price cut would substitute for a redesign. Resources were allocated to a position we had not actually built.</p>
+<h3>The two critical assumptions revisited</h3>
+<div class="tbl"><table>
+<tr><th>Initial assumption</th><th>Status</th><th>Evidence</th><th>Strategic implication</th></tr>
+<tr><td>1. Professionals and Gen-X will respond to a modest ROCK price cut plus heavier advertising; the gap is perception, not product.</td><td>Confirmed</td><td>No product change; ROCK #1 by P3; TONE’s further price cuts did not win share back.</td><td>Keep the spec, defend with capacity and cost, not with price.</td></tr>
+<tr><td>2. Baby Boomers will consider ROLL once price perception falls toward 4.5–5.0.</td><td>Rejected</td><td>Intent 10% vs. TOPS 45% at $429; semantic price 6.2 vs. ideal 3.7; inventory 17k in P2.</td><td>Serve a value segment with a product designed to its ideal, not a de-featured premium product.</td></tr>
+</table></div>
+<h3>Three lessons</h3>
+<div class="tbl"><table>
+<tr><th>Lesson</th><th>Simulation experience / evidence</th><th>Real-world application</th></tr>
+<tr><td>1. Cost is strategy.</td><td>Two R&amp;D projects took ROCK’s cost from $227 to $96 and doubled profit; no advertising budget did that.</td><td>Operations and procurement set the price floor marketing works within. Marketers belong in those decisions.</td></tr>
+<tr><td>2. Capacity is a marketing decision.</td><td>Three sell-outs in a row sent demand we had paid to create to competitors.</td><td>A launch plan without a supply plan funds the rivals’ growth; plan production from demand signals, not last period’s sales.</td></tr>
+<tr><td>3. Read the research before the money goes out.</td><td>Semantic scales showed ROLL 2.5 points off the Boomer price ideal before we spent $3M advertising it.</td><td>Make the customer evidence a gate on the media plan, and act on the early-warning signals you set for yourself.</td></tr>
+</table></div>
+<p><b>If we could restart:</b> pause the old ROLL and start the PORBOOM project in Period 2 instead of Period 4. It would have saved about $3M of contribution and given the relaunched product two extra periods to build awareness.</p>
+
+<h2 id="s6">6. Future marketing strategy (Periods 6–8)</h2>
+<div class="tbl"><table>
+<tr><th>Updated SWOT</th><th>Two factors</th></tr>
+<tr><td>Opportunities</td><td>Vodites market opened in P5 ($88M, two rivals) and is growing. Sonites still growing (+5% units in P5) with ROCK demand above our capacity.</td></tr>
+<tr><td>Threats</td><td>New premium entrants (MOOD, SOON, TOLD) crowding ROCK’s position. MOST’s volume play (633k units at $212) and its Vodite head start lift its SPI beyond reach if we stand still.</td></tr>
+<tr><td>Strengths</td><td>#1 brand by sales with the lowest premium-tier cost ($96). $87M a period of contribution to invest.</td></tr>
+<tr><td>Weaknesses</td><td>Capacity planning (three sell-outs). ROLL still unprofitable; no Vodite presence.</td></tr>
+</table></div>
+<p><b>Single most important strategic challenge:</b> converting the demand we already create into sales and SPI, by building enough ROCK and keeping its cost advantage, while opening a second market before M and S lock it up.</p>
+<div class="tbl"><table>
+<tr><th>Decision</th><th>Recommendation</th><th>Strategic rationale</th></tr>
+<tr><td>Target markets</td><td>Sonites: Professionals, Gen-X (ROCK); Baby Boomers (ROLL). Enter Vodites in P7 with a brand developed in P6.</td><td>Keep the segments that pay for fit; add the only new growth pool where two rivals have not yet built scale.</td></tr>
+<tr><td>Portfolio / positioning</td><td>ROCK: premium leader. ROLL: low-cost Boomer product. Third brand: a mid-tier Vodite.</td><td>One brand per position; no overlap, no de-featured premium products.</td></tr>
+<tr><td>Product / R&amp;D</td><td>Second ROCK cost project (base $177 → $150) in P6; Vodite project funded to completion in P6.</td><td>Cost lead erodes as rivals learn; a Vodite launch needs a completed project one period ahead.</td></tr>
+<tr><td>Pricing</td><td>ROCK $445–455; ROLL $329–349; Vodite priced at the segment midpoint at launch.</td><td>Premium holds when fit holds; ROLL must sit under TOPS.</td></tr>
+<tr><td>Distribution</td><td>Specialty and online for ROCK; move 6 reps to ROLL specialty by P7 once ROCK capacity is secure.</td><td>Boomers buy in specialty stores; coverage, not price, is ROLL’s remaining gap.</td></tr>
+<tr><td>Promotion</td><td>ROCK $7.5M (Pros 55 / Gen-X 45); ROLL $1–1.2M, 100% Boomers, price objective 3.7; Vodite launch budget $3M in P7.</td><td>Advertising follows a product that fits; it never substitutes for one.</td></tr>
+<tr><td>Resource allocation</td><td>Capacity +20% a period until no lost sales; R&amp;D before media; studies every period.</td><td>Capacity and cost have the highest marginal return; evidence has the second highest.</td></tr>
+</table></div>
+<p><b>One attractive opportunity we will not pursue:</b> a low-price Gen-Z / Millennial Sonite. It is 46% of units, but MOST already holds 633k units at a 47% cost-to-price ratio; matching it would require a third platform, a fourth brand budget and a price war against the market’s cost leader, for margins a fraction of ROCK’s.</p>
+<div class="tbl"><table>
+<tr><th>KPI</th><th>Current performance (P5)</th><th>Target in three periods (P8)</th></tr>
+<tr><td>1. Share Price Index</td><td class="num">1,553 (4th)</td><td class="num">≥ 2,000; #1 on cumulative contribution</td></tr>
+<tr><td>2. ROCK units sold with zero lost sales</td><td class="num">480k, sold out</td><td class="num">≥ 650k, no stock-out</td></tr>
+<tr><td>3. ROLL contribution</td><td class="num">−$1.3M</td><td class="num">≥ $0 in P6, ≥ $5M by P8</td></tr>
+</table></div>
+<p><b>Why this is the best path.</b> It compounds the two advantages we have proven, fit and cost, instead of diluting them; it fixes the one execution failure that has cost us most, capacity; it gives the Boomer product the two things it lacks, coverage and time; and it opens the only new profit pool in the industry before it closes. Sustainable advantage comes from being the lowest-cost producer of the best-fitting product in the segments that pay for fit. That is what ROCK already is, and what the next three periods should extend.</p>
+
+<p class="sig">Submitted by Team Constellation (Firm RISE) · Daheng Wang · Freddrick Logan · Armando Bocanegra<br>MBA 511 / MAX 504 Marketing Strategy · Prof. M. Krishna Erramilli · December 2026 · Draft; Period 6 results to be added.</p>
+</div>
+<script>(function(){var b=document.getElementById('totop');function f(){b.classList.toggle('show',scrollY>500)}addEventListener('scroll',f,{passive:true});f();})();</script>
+
+</body></html>

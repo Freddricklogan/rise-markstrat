@@ -3,6 +3,8 @@
 Team Constellation (Daheng Wang, Freddrick Logan, Armando Bocanegra) · MBA 511 / MAX 504, Stuart School of Business, Fall 2026.
 
 - `index.html` — company site
-- `presentation.html` — the final-presentation slides (arrow keys to flip)
+- `presentation.html` — the final presentation (8 slides + appendix, arrow keys to flip)
+- `report.html` — the Final Marketing Strategy Report
+- `plan.html` — the Plan Builder micro-app
 
-Draft; figures through Period 3.
+Draft; figures through Period 5.

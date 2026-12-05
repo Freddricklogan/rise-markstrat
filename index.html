@@ -74,7 +74,7 @@ section{padding-block:56px;border-top:1px solid var(--line)}
 .prod .price b{font-size:22px;font-family:var(--display)}
 .status{align-self:flex-start;font:500 11px/1 var(--mono);letter-spacing:2px;padding:6px 8px;border:1px solid currentColor}
 /* timeline */
-.rounds{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line)}
+.rounds{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line)}
 .round{padding:20px 18px;border-left:1px solid var(--line);min-width:0}
 .round:first-child{border-left:none}
 .round .r{font:500 12px var(--mono);letter-spacing:2px;color:var(--fg2)}
@@ -235,100 +235,107 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 .film .wedge{position:absolute;right:-10vw;bottom:-10vh;width:60vw;height:60vw;background:#4FC487;opacity:.06;clip-path:polygon(0 100%,100% 0,100% 100%);pointer-events:none}
 @keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.film .on .in1,.film .on .in2,.film .on .in3,.film .on .in4{animation:none}}
-</style></head><body>
+</style>
+
 
 <div class="film" id="film" aria-label="Welcome to Firm RISE">
 <div class="wedge"></div>
 <div class="bar" id="fbar"></div>
 <div class="frame on"><div class="inner"><div class="mark2 in1"><i></i>RISE</div><h1 class="in2">Hello, and welcome to Firm RISE.</h1><p class="in3">A company run for one semester by three MBA students. This site is the story, the numbers and a tool to try it yourself.</p><p class="in4 k">Team Constellation · Daheng Wang · Freddrick Logan · Armando Bocanegra</p></div></div>
-<div class="frame"><div class="inner"><span class="k in1">What we make</span><h1 class="in2">The best-selling gadget in the market.</h1><p class="in3">ROCK is the #1 Sonite by retail sales, $205M last period, ahead of eleven rival brands. ROLL is our second product, rebuilt from scratch for Baby Boomers.</p></div></div>
+<div class="frame"><div class="inner"><span class="k in1">What we make</span><h1 class="in2">The best-selling gadget in the market.</h1><p class="in3">ROCK is the #1 Sonite by retail sales, $205M last period, ahead of eleven rival brands. ROLL is our second product, rebuilt from scratch for Baby Boomers and relaunched in Period 5.</p></div></div>
 <div class="frame"><div class="inner"><span class="k in1">Share price index · five rounds</span><div class="row"><div class="in2"><div class="big">797</div><p>Round 1</p></div><div class="in3" style="align-self:center;font-size:40px;color:#4FC487">→</div><div class="in3"><div class="big">1,553</div><p>Round 5</p></div></div><p class="in4">Profit went from $18M to $87M a round. We stumbled, cut costs, took the #1 spot, paused the money-loser and relaunched it.</p></div></div>
-<div class="frame"><div class="inner"><span class="k in1">What's on this site</span><div class="row"><div class="tile in2"><b>The conversation</b><span>Thirteen slides for the Dec 12 class, plus reader's notes with the arithmetic behind every claim.</span></div><div class="tile in3"><b>Plan Builder</b><span>A micro-app: set both brands' price, production, advertising, targeting, sales force and R&amp;D against the real budget and see what happens.</span></div><div class="tile in4"><b>The numbers</b><span>Live ticker, share-price chart, brand race, perceptual map, scoreboard, and the six course concepts we actually used.</span></div></div></div></div>
+<div class="frame"><div class="inner"><span class="k in1">What's on this site</span><div class="row"><div class="tile in2"><b>The conversation</b><span>Eight slides to senior management, the full Final Strategy Report, and reader's notes with the arithmetic behind every claim.</span></div><div class="tile in3"><b>Plan Builder</b><span>A micro-app: set both brands' price, production, advertising, targeting, sales force and R&amp;D against the real budget and see what happens.</span></div><div class="tile in4"><b>The numbers</b><span>Live ticker, share-price chart, brand race, perceptual map, scoreboard, and the six course concepts we actually used.</span></div></div></div></div>
 <div class="frame"><div class="inner"><span class="k in1">Getting around</span><h1 class="in2">Use the menu at the top. It stays with you.</h1><p class="in3">Hover the brands on the perceptual map, flip the concept cards, drag the sliders. Replay this welcome any time from the ▶ button in the menu.</p><p class="in4"><a class="btn primary" href="#top" id="fenter">Access the micro app →</a></p></div></div>
 <div class="hud"><button class="btn" id="fskip">Skip</button><button class="btn" id="fnext">Next →</button></div>
 </div>
 
 <div class="draft">DRAFT</div>
 <a class="totop" id="totop" href="#top">↑ Back to menu</a>
-<div class="ticker" aria-label="Period 3 ticker"><div class="inner">
-<span>RISE SPI 1,106 <b class="u">▲ 24%</b></span><span>REV $89.4M <b class="u">▲ 24%</b></span><span>EBT $40.6M <b class="u">▲ 81%</b></span><span>ROCK 292K UNITS · #1 BRAND BY SALES</span><span>ROLL −$2.4M <b class="d">▼</b></span><span>MARKET 1,520K UNITS <b class="u">▲ 29%</b></span><span>M 1,666 · T 1,616 · RISE 1,106 · S 815</span><span>PORBOOM R&amp;D FUNDED $1.41M</span>
+<div class="ticker" aria-label="Period 5 ticker"><div class="inner">
+<span>RISE SPI 1,553 <b class="u">▲ 24%</b></span><span>REV $146.6M <b class="u">▲ 39%</b></span><span>EBT $86.7M <b class="u">▲ 54%</b></span><span>ROCK 480K UNITS · SOLD OUT · #1 BRAND BY SALES $205M</span><span>ROLL −$1.3M <b class="d">▼</b> RELAUNCHED ON PORBOOM</span><span>SONITES 2,294K UNITS <b class="u">▲ 5%</b></span><span>M 2,450 · S 1,781 · T 1,602 · RISE 1,553</span><span>VODITES OPEN $88M</span><span>ROUND 6 ENTERED</span>
 </div></div>
 
 <div class="wrap" id="top">
 <nav>
 <div class="mark"><i></i>RISE</div>
-<ul><li><a href="plan.html"><b>Plan Builder</b></a></li><li><a href="#run">Run RISE</a></li><li><a href="#position">Positioning</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#products">Products</a></li><li><a href="#story">Story</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#market">Market</a></li><li><a href="#deck">Presentation</a></li><li><a href="#notes">Notes</a></li><li><a href="#team">Team</a></li><li><a href="#" id="freplay" title="Replay welcome">▶ Intro</a></li></ul>
+<ul><li><a href="plan.html"><b>Plan Builder</b></a></li><li><a href="#run">Run RISE</a></li><li><a href="#position">Positioning</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#products">Products</a></li><li><a href="#story">Story</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#market">Market</a></li><li><a href="#deck">Slides</a></li><li><a href="#report">Report</a></li><li><a href="#notes">Notes</a></li><li><a href="#team">Team</a></li><li><a href="#" id="freplay" title="Replay welcome">▶ Intro</a></li></ul>
 </nav>
 
 <header class="hero">
 <div>
-<p class="eyebrow">Sonites · Industry Constellation · Fiscal Period 3</p>
+<p class="eyebrow">Sonites · Industry Constellation · Fiscal Period 5</p>
 <h1>We build the best-selling gadget in the market.</h1>
-<p class="lede">Firm RISE makes ROCK, the #1 Sonite by retail sales, and is rebuilding ROLL for the customers who actually want it. This is the company site for our MBA 511 final presentation.</p>
+<p class="lede">Firm RISE makes ROCK, the #1 Sonite by retail sales at $205M, and relaunched ROLL for the customers who actually want it. This is the company site for our MBA 511 final presentation and report.</p>
 </div>
 <div class="kpis">
-<div class="kpi"><b class="num" data-count="1106">1,106</b><small>Share Price Index</small><span class="delta up num">▲ 24% vs P2</span></div>
-<div class="kpi"><b class="num" data-count="89.4" data-pre="$" data-suf="M" data-dec="1">$89.4M</b><small>Revenue</small><span class="delta up num">▲ 24%</span></div>
-<div class="kpi"><b class="num" data-count="40.6" data-pre="$" data-suf="M" data-dec="1">$40.6M</b><small>Profit before tax</small><span class="delta up num">▲ 81%</span></div>
+<div class="kpi"><b class="num" data-count="1553">1,553</b><small>Share Price Index</small><span class="delta up num">▲ 24% vs P4</span></div>
+<div class="kpi"><b class="num" data-count="146.6" data-pre="$" data-suf="M" data-dec="1">$146.6M</b><small>Revenue</small><span class="delta up num">▲ 39%</span></div>
+<div class="kpi"><b class="num" data-count="86.7" data-pre="$" data-suf="M" data-dec="1">$86.7M</b><small>Profit before tax</small><span class="delta up num">▲ 54%</span></div>
 </div>
 </header>
 
 <section id="performance">
 <p class="eyebrow">Performance</p>
 <h2>Share price, period by period</h2>
-<p class="sub">Everyone starts at 1,000. We fell to 797 in the first round, then climbed every round since. Rounds 4 and 5 will be added when they run.</p>
+<p class="sub">Everyone starts at 1,000. We fell to 797 in the first round, then climbed every round since: 895, 1,106, 1,252, 1,553. Round 6 is entered and runs this weekend.</p>
 <div class="chart">
-<svg viewBox="0 0 900 300" role="img" aria-label="Share Price Index: 1000, 797, 895, 1106 across periods 0 to 3">
-<line x1="60" y1="40" x2="860" y2="40" stroke="var(--line)"/><line x1="60" y1="120" x2="860" y2="120" stroke="var(--line)"/><line x1="60" y1="200" x2="860" y2="200" stroke="var(--line)"/><line x1="60" y1="260" x2="860" y2="260" stroke="var(--fg2)"/>
-<text x="52" y="44" font-size="12" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">1,200</text>
-<text x="52" y="124" font-size="12" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">1,000</text>
-<text x="52" y="204" font-size="12" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">800</text>
-<text x="52" y="264" font-size="12" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">650</text>
-<!-- scale: y = 260 - (spi-650)*0.4 -->
-<polyline id="spiLine" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" points="120,120 320,201.2 520,162 720,77.6"/>
-<polyline fill="none" stroke="var(--fg2)" stroke-width="2" stroke-dasharray="6 6" points="720,77.6 840,60"/>
-<circle class="dot" style="transition-delay:.3s" cx="120" cy="120" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
-<circle class="dot" style="transition-delay:.7s" cx="320" cy="201.2" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
-<circle class="dot" style="transition-delay:1.1s" cx="520" cy="162" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
-<circle class="dot" style="transition-delay:1.5s" cx="720" cy="77.6" r="9" fill="var(--accent)"/>
-<text x="120" y="100" font-size="14" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono">1,000</text>
-<text x="320" y="228" font-size="14" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono">797</text>
-<text x="520" y="144" font-size="14" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono">895</text>
-<text x="720" y="58" font-size="16" font-weight="700" text-anchor="middle" fill="var(--fg)" font-family="Space Grotesk">1,106</text>
-<text x="840" y="50" font-size="12" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">P4 ?</text>
-<text x="120" y="285" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">Period 0</text>
-<text x="320" y="285" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">Period 1</text>
-<text x="520" y="285" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">Period 2</text>
-<text x="720" y="285" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">Period 3</text>
+<svg viewBox="0 0 900 300" role="img" aria-label="Share Price Index: 1000, 797, 895, 1106, 1252, 1553 across periods 0 to 5">
+<line x1="70" y1="150.0" x2="860" y2="150.0" stroke="var(--line)"/><text x="62" y="154.0" font-size="12" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">1,600</text>
+<line x1="70" y1="198.0" x2="860" y2="198.0" stroke="var(--line)"/><text x="62" y="202.0" font-size="12" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">1,200</text>
+<line x1="70" y1="222.0" x2="860" y2="222.0" stroke="var(--line)"/><text x="62" y="226.0" font-size="12" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">1,000</text>
+<line x1="70" y1="246.0" x2="860" y2="246.0" stroke="var(--line)"/><text x="62" y="250.0" font-size="12" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono">800</text>
+<polyline id="spiLine" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round" points="100,222.0 240,246.4 380,234.6 520,209.3 660,191.8 800,155.6"/>
+<polyline fill="none" stroke="var(--fg2)" stroke-width="2" stroke-dasharray="6 6" points="800,155.6 860,138.0"/>
+<circle class="dot" style="transition-delay:0.3s" cx="100" cy="222.0" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+<text x="100" y="206.0" font-size="14" font-weight="400" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono">1,000</text>
+<text x="100" y="292" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">P0</text>
+<circle class="dot" style="transition-delay:0.6s" cx="240" cy="246.4" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+<text x="240" y="272.4" font-size="14" font-weight="400" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono">797</text>
+<text x="240" y="292" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">P1</text>
+<circle class="dot" style="transition-delay:0.8999999999999999s" cx="380" cy="234.6" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+<text x="380" y="218.6" font-size="14" font-weight="400" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono">895</text>
+<text x="380" y="292" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">P2</text>
+<circle class="dot" style="transition-delay:1.2s" cx="520" cy="209.3" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+<text x="520" y="193.3" font-size="14" font-weight="400" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono">1,106</text>
+<text x="520" y="292" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">P3</text>
+<circle class="dot" style="transition-delay:1.5s" cx="660" cy="191.8" r="7" fill="var(--bg)" stroke="var(--accent)" stroke-width="3"/>
+<text x="660" y="175.8" font-size="14" font-weight="400" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono">1,252</text>
+<text x="660" y="292" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">P4</text>
+<circle class="dot" style="transition-delay:1.8s" cx="800" cy="155.6" r="9" fill="var(--accent)" stroke="var(--accent)" stroke-width="3"/>
+<text x="800" y="139.6" font-size="16" font-weight="700" text-anchor="middle" fill="var(--fg)" font-family="Space Grotesk">1,553</text>
+<text x="800" y="292" font-size="13" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">P5</text>
+<text x="860" y="130.0" font-size="12" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono">P6 ?</text>
 </svg>
 </div>
 </section>
 
 
 <section id="market">
-<p class="eyebrow">Market · Period 3</p>
-<h2>Eight brands, one leader</h2>
-<p class="sub">Retail sales in millions of dollars. The whole market grew 29% to 1.52 million units; ROCK took 26% of the dollars.</p>
+<p class="eyebrow">Market · Period 5</p>
+<h2>Twelve brands, one leader</h2>
+<p class="sub">Retail sales in millions of dollars. The Sonites market reached 2.29 million units and $700M; ROCK took 29% of the dollars, more than the next two brands combined.</p>
 <div class="twocol">
-<div class="panel"><h3>Retail sales by brand</h3><p class="cap">$M, Period 3 · share of value</p>
+<div class="panel"><h3>Retail sales by brand</h3><p class="cap">$M, Period 5 · share of value (SOFT, TOUR under $6M omitted)</p>
 <div class="bars">
-<div class="brow us"><span>ROCK</span><div class="track"><i style="--w:100%"></i></div><span class="v num">$124.8M · 26%</span></div>
-<div class="brow"><span>TONE</span><div class="track"><i style="--w:91%"></i></div><span class="v num">$113.4M · 24%</span></div>
-<div class="brow"><span>MOST</span><div class="track"><i style="--w:69%"></i></div><span class="v num">$86.7M · 18%</span></div>
-<div class="brow"><span>TOPS</span><div class="track"><i style="--w:43%"></i></div><span class="v num">$53.3M · 11%</span></div>
-<div class="brow"><span>SOLO</span><div class="track"><i style="--w:38%"></i></div><span class="v num">$47.4M · 10%</span></div>
-<div class="brow"><span>MOVE</span><div class="track"><i style="--w:33%"></i></div><span class="v num">$41.3M · 9%</span></div>
-<div class="brow"><span>SOFT</span><div class="track"><i style="--w:8%"></i></div><span class="v num">$10.1M · 2%</span></div>
-<div class="brow us"><span>ROLL</span><div class="track"><i style="--w:3%"></i></div><span class="v num">$3.9M · 1%</span></div>
+<div class="brow us"><span>ROCK</span><div class="track"><i style="--w:100%"></i></div><span class="v num">$205.1M · 29%</span></div>
+<div class="brow"><span>MOST</span><div class="track"><i style="--w:62%"></i></div><span class="v num">$127.6M · 18%</span></div>
+<div class="brow"><span>TOLD</span><div class="track"><i style="--w:40%"></i></div><span class="v num">$81.4M · 12%</span></div>
+<div class="brow"><span>TONE</span><div class="track"><i style="--w:33%"></i></div><span class="v num">$66.8M · 10%</span></div>
+<div class="brow"><span>SOLO</span><div class="track"><i style="--w:32%"></i></div><span class="v num">$66.2M · 9%</span></div>
+<div class="brow"><span>SOON</span><div class="track"><i style="--w:23%"></i></div><span class="v num">$46.3M · 7%</span></div>
+<div class="brow"><span>TOPS</span><div class="track"><i style="--w:21%"></i></div><span class="v num">$43.2M · 6%</span></div>
+<div class="brow"><span>MOOD</span><div class="track"><i style="--w:14%"></i></div><span class="v num">$27.9M · 4%</span></div>
+<div class="brow"><span>MOVE</span><div class="track"><i style="--w:12%"></i></div><span class="v num">$24.1M · 3%</span></div>
+<div class="brow us"><span>ROLL</span><div class="track"><i style="--w:2%"></i></div><span class="v num">$4.9M · 1%</span></div>
 </div></div>
-<div class="panel"><h3>What each brand earned us</h3><p class="cap">Contribution after marketing, $M, Period 3</p>
+<div class="panel"><h3>What each brand earned us</h3><p class="cap">Contribution after marketing, $M, Period 5</p>
 <div class="bars">
-<div class="contrib pos"><span>ROCK</span><div class="track"><i style="--w:86%"></i></div><span class="v num up">+$43.4M</span></div>
-<div class="contrib neg"><span>ROLL</span><div class="track"><i style="--w:5%"></i></div><span class="v num down">−$2.4M</span></div>
+<div class="contrib pos"><span>ROCK</span><div class="track"><i style="--w:86%"></i></div><span class="v num up">+$88.5M</span></div>
+<div class="contrib neg"><span>ROLL</span><div class="track"><i style="--w:3%"></i></div><span class="v num down">−$1.3M</span></div>
 </div>
-<h3 style="margin-top:28px">ROCK: cost to build one unit</h3><p class="cap">Two cost-reduction R&amp;D projects, three periods</p>
-<div class="cost"><div style="--h:100%"><span>$227</span></div><div style="--h:67%"><span>$152</span></div><div class="last" style="--h:55%"><span>$124</span></div></div>
-<div class="costlab"><span>Period 1</span><span>Period 2</span><span>Period 3</span></div>
+<h3 style="margin-top:28px">ROCK: cost to build one unit</h3><p class="cap">Cost-reduction R&amp;D plus volume, five periods</p>
+<div class="cost"><div style="--h:100%"><span>$227</span></div><div style="--h:67%"><span>$152</span></div><div style="--h:55%"><span>$124</span></div><div class="last" style="--h:42%"><span>$96</span></div></div>
+<div class="costlab"><span>Period 1</span><span>Period 2</span><span>Period 3</span><span>Period 5</span></div>
 </div>
 </div>
 </section>
@@ -337,15 +344,15 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <section id="run">
 <p class="eyebrow">Interactive · Try it</p>
 <h2>You run RISE for a round</h2>
-<p class="sub">Set ROCK's price, production and advertising for Round 4. The model uses the sim's own levers: the retailer keeps about 35% of the shelf price, demand falls as price rises, and unit cost falls with volume (the experience curve).</p>
+<p class="sub">Set ROCK's price, production and advertising for Round 6. The model uses the sim's own levers: the retailer keeps about 35% of the shelf price, demand falls as price rises, and unit cost falls with volume (the experience curve).</p>
 <div class="sim">
 <div class="ctrl">
 <label><b><span>ROCK price</span><span id="vP" class="num">$445</span></b><input type="range" id="sP" min="380" max="520" step="5" value="445"></label>
-<label><b><span>Production plan</span><span id="vQ" class="num">330,000 units</span></b><input type="range" id="sQ" min="200" max="450" step="10" value="330"></label>
+<label><b><span>Production plan</span><span id="vQ" class="num">580,000 units</span></b><input type="range" id="sQ" min="300" max="800" step="10" value="580"></label>
 <label><b><span>Advertising</span><span id="vA" class="num">$6.3M</span></b><input type="range" id="sA" min="2" max="10" step="0.1" value="6.3"></label>
-<div class="btnrow"><button class="btn small" data-preset="445,330,6.3">Our Round 4</button><button class="btn small" data-preset="499,330,6.3">Price war (up)</button><button class="btn small" data-preset="399,420,8">Go for volume</button><button class="btn small" data-preset="445,250,3">Play it safe</button></div>
+<div class="btnrow"><button class="btn small" data-preset="455,580,7.5">Our Round 6</button><button class="btn small" data-preset="499,580,7.5">Price up</button><button class="btn small" data-preset="399,750,9">Go for volume</button><button class="btn small" data-preset="445,400,4">Play it safe</button></div>
 <p class="btnrow"><a class="btn primary" href="plan.html">Open the full Plan Builder →</a></p>
-<p class="simnote">Simplified teaching model, not the real simulator. Demand is anchored on Period 3 (292k sold at $445 with $5.8M of advertising) and a 29% market growth rate.</p>
+<p class="simnote">Simplified teaching model, not the real simulator. Demand is anchored on Period 5 (480k sold at $445 with $6.5M of advertising, sold out) and 8% growth.</p>
 </div>
 <div class="out">
 <div><b id="oD" class="num">—</b><small>Customers who want one</small></div>
@@ -381,12 +388,12 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <h2>Six course ideas we actually used</h2>
 <p class="sub">Tap a card to flip it: the concept on the front, what RISE did with it on the back.</p>
 <div class="cards">
-<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 5 · 6</span><h3>Segmentation, targeting, positioning</h3><p>Divide the market, pick who you serve, own a spot in their mind.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>ROCK targets Professionals (55%) and Gen-X (45%) and holds the premium position. ROLL targeted everyone and owned nothing; PORBOOM targets Boomers alone.</p><a href="presentation.html#slide-2">Slide 2 →</a></div></div></div>
-<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 7</span><h3>Product life cycle</h3><p>Introduction, growth, maturity, decline. Strategy changes at each stage.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Sonites are in growth (market +29% in P3). In growth you build capacity and defend share, so ROCK goes to 330k units rather than raising price.</p><a href="presentation.html#slide-8">Slide 8 →</a></div></div></div>
-<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 8</span><h3>Experience curve</h3><p>Unit cost falls predictably as cumulative volume doubles.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>ROCK's cost went $227 → $152 → $124 from R&amp;D plus volume. ROLL at 12k units never got down the curve, which is why it costs $275.</p><a href="presentation.html#slide-6">Slide 6 →</a></div></div></div>
-<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 8 · 9</span><h3>Marketing mix</h3><p>Product, price, place, promotion, set together, not one at a time.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Holding $445 while TONE cut to $427 only works because we out-spend on advertising and out-staff them in specialty stores, where 54% of Professionals shop.</p><a href="presentation.html#slide-8">Slide 8 →</a></div></div></div>
-<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 5</span><h3>Market research as evidence</h3><p>Semantic scales, MDS, consumer panels: decide from data, not instinct.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Nine studies a round. The semantic scales showed ROLL scored 6.2 on price where Boomers wanted 3.7. That number, not a hunch, killed ROLL's ad budget.</p><a href="presentation.html#slide-7">Slide 7 →</a></div></div></div>
-<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 2 · 3</span><h3>AI-assisted decisions (HI + AI)</h3><p>AI widens the analysis; humans own the judgment and the trade-offs.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>We used AI to read every report and draft each round's plan, then argued the trade-offs as a team: pausing ROLL was a human call the numbers only supported.</p><a href="presentation.html#slide-11">Slide 11 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 5 · 6</span><h3>Segmentation, targeting, positioning</h3><p>Divide the market, pick who you serve, own a spot in their mind.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>ROCK targets Professionals (55%) and Gen-X (45%) and holds the premium position. ROLL targeted everyone and owned nothing; PORBOOM targets Boomers alone.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-2">Slide 2 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 7</span><h3>Product life cycle</h3><p>Introduction, growth, maturity, decline. Strategy changes at each stage.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Sonites are in growth (market +29% in P3). In growth you build capacity and defend share, so ROCK goes to 330k units rather than raising price.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-8">Slide 8 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 8</span><h3>Experience curve</h3><p>Unit cost falls predictably as cumulative volume doubles.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>ROCK's cost went $227 → $152 → $124 from R&amp;D plus volume. ROLL at 12k units never got down the curve, which is why it costs $275.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-6">Slide 6 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 8 · 9</span><h3>Marketing mix</h3><p>Product, price, place, promotion, set together, not one at a time.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Holding $445 while TONE cut to $427 only works because we out-spend on advertising and out-staff them in specialty stores, where 54% of Professionals shop.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-8">Slide 8 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 5</span><h3>Market research as evidence</h3><p>Semantic scales, MDS, consumer panels: decide from data, not instinct.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>Nine studies a round. The semantic scales showed ROLL scored 6.2 on price where Boomers wanted 3.7. That number, not a hunch, killed ROLL's ad budget.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-7">Slide 7 →</a></div></div></div>
+<div class="flip"><div class="in"><div class="face"><span class="ch">CH. 2 · 3</span><h3>AI-assisted decisions (HI + AI)</h3><p>AI widens the analysis; humans own the judgment and the trade-offs.</p><span class="hint">Tap to flip</span></div><div class="face back"><span class="ch">WHAT WE DID</span><p>We used AI to read every report and draft each round's plan, then argued the trade-offs as a team: pausing ROLL was a human call the numbers only supported.</p><a href="https://claude.ai/artifact/TYJZgrKWpKMq86cBoCBo98#slide-11">Slide 11 →</a></div></div></div>
 </div>
 </section>
 
@@ -404,29 +411,27 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <div class="spec"><span>Battery</span><div class="bar"><i style="--w:90%"></i></div><span class="num">89 h</span></div>
 <div class="spec"><span>Display</span><div class="bar"><i style="--w:81%"></i></div><span class="num">33"</span></div>
 <div class="spec"><span>Power</span><div class="bar"><i style="--w:75%"></i></div><span class="num">76</span></div>
-<div class="price"><span>Retail price<br><b class="num">$445</b></span><span>Cost to build<br><b class="num">$124</b></span><span>P3 units<br><b class="num">292k</b></span></div>
+<div class="price"><span>Retail price<br><b class="num">$445</b></span><span>Cost to build<br><b class="num">$96</b></span><span>P5 units<br><b class="num">480k</b></span></div>
 </article>
 <article class="prod">
-<span class="status down">PAUSED · REBUILDING</span>
-<p class="tag">Mid-range · Baby Boomers</p>
-<h3>ROLL</h3>
-<div class="spec"><span>Features</span><div class="bar"><i style="--w:53%"></i></div><span class="num">13</span></div>
-<div class="spec"><span>Design</span><div class="bar"><i style="--w:14%"></i></div><span class="num">4</span></div>
-<div class="spec"><span>Battery</span><div class="bar"><i style="--w:75%"></i></div><span class="num">78 h</span></div>
-<div class="spec"><span>Display</span><div class="bar"><i style="--w:94%"></i></div><span class="num">38"</span></div>
-<div class="spec"><span>Power</span><div class="bar"><i style="--w:95%"></i></div><span class="num">95</span></div>
-<div class="price"><span>Retail price<br><b class="num">$429</b></span><span>Cost to build<br><b class="num">$275</b></span><span>P3 units<br><b class="num">9.5k</b></span></div>
-</article>
-<article class="prod">
-<span class="status">IN R&amp;D · READY ROUND 5</span>
+<span class="status">RELAUNCHED · P5 · ON PORBOOM</span>
 <p class="tag">Low-cost · Baby Boomers</p>
-<h3>PORBOOM</h3>
+<h3>ROLL</h3>
 <div class="spec"><span>Features</span><div class="bar"><i style="--w:0%"></i></div><span class="num">5</span></div>
 <div class="spec"><span>Design</span><div class="bar"><i style="--w:0%"></i></div><span class="num">3</span></div>
 <div class="spec"><span>Battery</span><div class="bar"><i style="--w:50%"></i></div><span class="num">60 h</span></div>
 <div class="spec"><span>Display</span><div class="bar"><i style="--w:78%"></i></div><span class="num">32"</span></div>
 <div class="spec"><span>Power</span><div class="bar"><i style="--w:79%"></i></div><span class="num">80</span></div>
-<div class="price"><span>Target price<br><b class="num">$349</b></span><span>Cost to build<br><b class="num">$146</b></span><span>R&amp;D budget<br><b class="num">$1.41M</b></span></div>
+<div class="price"><span>Retail price<br><b class="num">$349</b></span><span>Base cost<br><b class="num">$150</b></span><span>P5 units<br><b class="num">14k</b></span></div>
+</article>
+<article class="prod">
+<span class="status">NEXT · ROUNDS 6–8</span>
+<p class="tag">Investments in flight</p>
+<h3>What's next</h3>
+<p style="font-size:14px;color:var(--fg2)"><b>ROCK cost project.</b> Base cost $177 → ~$150, funded Round 6; every $10 off is about $5M a round at 500k units.</p>
+<p style="font-size:14px;color:var(--fg2)"><b>Vodites.</b> A second market opened in P5 ($88M, two rivals). Proposed: develop a Vodite brand in P6, launch P7.</p>
+<p style="font-size:14px;color:var(--fg2)"><b>Capacity.</b> Production +20% a period until ROCK stops selling out.</p>
+<div class="price"><span>ROCK P6 plan<br><b class="num">580k</b></span><span>Price<br><b class="num">$455</b></span><span>Budget<br><b class="num">$17.2M</b></span></div>
 </article>
 </div>
 </section>
@@ -439,67 +444,77 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <div class="round"><span class="r">ROUND 1</span><b class="num down" data-count="797">797</b><span class="lab">SPI, down 20%</span><p>Learning the controls. Too little ROCK, too much ROLL.</p></div>
 <div class="round"><span class="r">ROUND 2</span><b class="num up" data-count="895">895</b><span class="lab">SPI, up 12%</span><p>Cost-cutting R&amp;D on both brands. ROCK sold out at 222k.</p></div>
 <div class="round"><span class="r">ROUND 3</span><b class="num up" data-count="1106">1,106</b><span class="lab">SPI, up 24%</span><p>ROCK cost falls to $124. Profit nearly doubles. ROLL still loses $2.4M.</p></div>
-<div class="round now"><span class="r">ROUND 4 · ENTERED</span><b class="num">?</b><span class="lab">Result pending</span><p>ROCK to 330k units. ROLL paused. PORBOOM fully funded.</p></div>
-<div class="round"><span class="r">ROUND 5 · PLAN</span><b class="num">?</b><span class="lab">Draft</span><p>Relaunch ROLL on PORBOOM at about $349. Hold ROCK at $445.</p></div>
+<div class="round"><span class="r">ROUND 4</span><b class="num up">1,252</b><span class="lab">SPI, up 13%</span><p>ROLL paused. PORBOOM designed and funded. Reps moved to ROCK.</p></div>
+<div class="round"><span class="r">ROUND 5</span><b class="num up">1,553</b><span class="lab">SPI, up 24%</span><p>ROLL relaunched at $349. ROCK sold 480k, sold out again. Profit $87M.</p></div>
+<div class="round now"><span class="r">ROUND 6 · ENTERED</span><b class="num">?</b><span class="lab">Runs this weekend</span><p>ROCK 580k at $455. ROLL $329. Second cost project.</p></div>
 </div>
 </section>
 
 <section id="scoreboard">
 <p class="eyebrow">Scoreboard</p>
 <h2>Where the four firms stand</h2>
-<p class="sub">After Period 3. Third on share price, second on cumulative profit, first brand by sales.</p>
+<p class="sub">After Period 5. Fourth on share price, first on this period's profit, second on cumulative profit, and the #1 brand by sales.</p>
 <div class="tbl"><table>
-<tr><th>Firm</th><th class="n">Share Price Index</th><th class="n">Revenue</th><th class="n">Cumulative profit</th><th class="n">Unit share</th></tr>
-<tr><td>M</td><td class="n num">1,666</td><td class="n num">$90M</td><td class="n num">$75M</td><td class="n num">37%</td></tr>
-<tr><td>T</td><td class="n num">1,616</td><td class="n num">$115M</td><td class="n num">$146M</td><td class="n num">29%</td></tr>
-<tr class="us"><td>RISE</td><td class="n num">1,106</td><td class="n num">$89M</td><td class="n num">$101M</td><td class="n num">20%</td></tr>
-<tr><td>S</td><td class="n num">815</td><td class="n num">$40M</td><td class="n num">$61M</td><td class="n num">14%</td></tr>
+<tr><th>Firm</th><th class="n">Share Price Index</th><th class="n">Revenue P5</th><th class="n">Profit P5</th><th class="n">Cumulative profit</th><th class="n">Unit share</th></tr>
+<tr><td>M</td><td class="n num">2,450</td><td class="n num">$154M</td><td class="n num">$86M</td><td class="n num">$217M</td><td class="n num">35%</td></tr>
+<tr><td>S</td><td class="n num">1,781</td><td class="n num">$118M</td><td class="n num">$62M</td><td class="n num">$157M</td><td class="n num">18%</td></tr>
+<tr><td>T</td><td class="n num">1,602</td><td class="n num">$135M</td><td class="n num">$59M</td><td class="n num">$249M</td><td class="n num">26%</td></tr>
+<tr class="us"><td>RISE</td><td class="n num">1,553</td><td class="n num">$147M</td><td class="n num">$87M</td><td class="n num">$244M</td><td class="n num">21%</td></tr>
 </table></div>
 </section>
 
 <section id="deck">
 <p class="eyebrow">Presentation</p>
 <h2>The conversation</h2>
-<p class="sub">Thirteen slides, about ten minutes. Swipe the cards below, or open the full deck and flip through with the arrow keys.</p>
+<p class="sub">Eight slides in ten minutes, to senior management, following the course template, plus two appendix slides. Swipe the cards, or open the full deck and flip through with the arrow keys.</p>
 <div class="deckbar">
 <div><button class="btn" id="prev" aria-label="Previous slide">← Prev</button> <button class="btn" id="next" aria-label="Next slide">Next →</button></div>
 <a class="btn primary" href="presentation.html">Open the full deck</a>
 </div>
 <div class="deck" id="deckScroll">
-<a class="slide dark" href="presentation.html#slide-1"><span class="n">01 · COVER</span><h3>Firm RISE: how we ran the company</h3><p>Four rounds, two brands, one winner and one rebuild.</p></a>
-<a class="slide" href="presentation.html#slide-2"><span class="n">02 · WHO WE ARE</span><h3>One company, two brands, five kinds of customer</h3><p>Four firms, five segments, scoreboard is SPI.</p></a>
-<a class="slide" href="presentation.html#slide-3"><span class="n">03 · PERIOD 0</span><h3>A good product with a fat cost, and a good product nobody wanted</h3><p>ROCK $227 to build. ROLL $251, no clear buyer.</p></a>
-<a class="slide" href="presentation.html#slide-4"><span class="n">04 · ROUND 1</span><h3>Everyone's first round hurts. Ours did too.</h3><p>SPI 797. Revenue $56M.</p></a>
-<a class="slide" href="presentation.html#slide-5"><span class="n">05 · ROUND 2</span><h3>Cut the cost, feed the winner</h3><p>SPI 895. ROCK sold out at 222k.</p></a>
-<a class="slide dark" href="presentation.html#slide-6"><span class="n">06 · ROUND 3</span><h3>ROCK became the #1 brand in the industry</h3><p>SPI 1,106. Profit $40.6M, up 81%.</p></a>
-<a class="slide" href="presentation.html#slide-7"><span class="n">07 · THE PROBLEM</span><h3>ROLL made $4 a unit. Every ad dollar was wasted.</h3><p>$275 to build, $429 shelf price, $4 left.</p></a>
-<a class="slide" href="presentation.html#slide-8"><span class="n">08 · ROUND 4</span><h3>Double down on ROCK, pause ROLL, build its replacement</h3><p>330k ROCK. PORBOOM funded $1.41M.</p></a>
-<a class="slide" href="presentation.html#slide-9"><span class="n">09 · ROUND 5 PLAN</span><h3>Put ROLL back on sale as a product Boomers want</h3><p>About $349, roughly $60 a unit.</p></a>
-<a class="slide" href="presentation.html#slide-10"><span class="n">10 · SCOREBOARD</span><h3>Third on share price, second on profit, first brand</h3><p>M 1,666 · T 1,616 · RISE 1,106 · S 815.</p></a>
-<a class="slide dark" href="presentation.html#slide-11"><span class="n">11 · LESSONS</span><h3>Five lessons for a team starting Round 1 tomorrow</h3><p>Cost is strategy. Feed the winner. Kill or rebuild.</p></a>
-<a class="slide" href="presentation.html#slide-12"><span class="n">12 · FUTURE ROUNDS</span><h3>What we would do with more rounds</h3><p>Protect ROCK, grow ROLL, enter the Gen-Z gap, consider Vodites.</p></a>
-<a class="slide dark" href="presentation.html#slide-13"><span class="n">13 · QUESTIONS</span><h3>Questions</h3><p>ROLL timing · ROCK pricing · what we'd do differently.</p></a>
+<a class="slide dark" href="presentation.html#slide-1"><span class="n">01 · EXECUTIVE SUMMARY</span><h3>The #1 brand, a share price that doubled, one product still to fix</h3><p>SPI 1,553 · 4th of 4 · $86.7M P5 contribution.</p></a>
+<a class="slide" href="presentation.html#slide-2"><span class="n">02 · COMPANY PERFORMANCE</span><h3>How well did we perform, and why</h3><p>KPI scorecard P1 → P5; achievement ROCK, shortfall capacity.</p></a>
+<a class="slide" href="presentation.html#slide-3"><span class="n">03 · STRATEGY EVOLUTION</span><h3>How and why the strategy evolved</h3><p>Initial vs. final; ROLL redesigned, capacity first.</p></a>
+<a class="slide" href="presentation.html#slide-4"><span class="n">04 · CUSTOMER VALUE</span><h3>Did we create and capture superior value?</h3><p>ROCK on the ideal point; ROLL designed, not yet bought.</p></a>
+<a class="slide" href="presentation.html#slide-5"><span class="n">05 · MARKETING MIX</span><h3>Which of the four Ps worked</h3><p>Product and place worked; old-ROLL promotion wasted.</p></a>
+<a class="slide dark" href="presentation.html#slide-6"><span class="n">06 · COHERENCE & ASSUMPTIONS</span><h3>Disciplined learning or reacting?</h3><p>One assumption confirmed, one rejected, one lag.</p></a>
+<a class="slide dark" href="presentation.html#slide-7"><span class="n">07 · THREE LESSONS</span><h3>What we understand now</h3><p>Cost is strategy · capacity is marketing · research first.</p></a>
+<a class="slide" href="presentation.html#slide-8"><span class="n">08 · NEXT THREE PERIODS</span><h3>Build what we sell, finish ROLL, open a second front</h3><p>Capacity, cost project, Vodites; three KPIs.</p></a>
+<a class="slide" href="presentation.html#slide-9"><span class="n">A1 · APPENDIX</span><h3>Round by round</h3><p>797 → 895 → 1,106 → 1,252 → 1,553.</p></a>
+<a class="slide" href="presentation.html#slide-10"><span class="n">A2 · APPENDIX</span><h3>The ROLL arithmetic</h3><p>$429 − retailer − $275 = $4.</p></a>
 </div>
 </section>
 
+
+
+<section id="report">
+<p class="eyebrow">Final Marketing Strategy Report</p>
+<h2>The report, section by section</h2>
+<p class="sub">Written to the course template: six sections, every table completed, 4–5 pages. This is the summary; the full report is its own page.</p>
+<div class="notes">
+<div class="note"><span class="n">1 · PERFORMANCE</span><b>From P1 to P5</b><p>SPI 797 → 1,553. Two achievements (the #1 brand; a $96 unit cost), two shortfalls (capacity; ROLL), and how much was the market versus the strategy.</p></div>
+<div class="note"><span class="n">2 · EVOLUTION</span><b>Three consequential decisions</b><p>Cost-reduction R&D (repeat), pausing ROLL for PORBOOM (right, one period late), holding $445 while under-building (hold price, build more).</p></div>
+<div class="note"><span class="n">3 · CUSTOMER VALUE</span><b>Brand by brand</b><p>ROCK's advantage is fit plus the lowest premium-tier cost; ROLL's is designed but not yet bought; no Gen-Z brand by choice.</p></div>
+<div class="note"><span class="n">4 · MARKETING MIX</span><b>The four Ps, graded</b><p>Product and place carried the strategy; price held; promotion worked on ROCK and was wasted on the old ROLL.</p></div>
+<div class="note"><span class="n">5 · COHERENCE & LESSONS</span><b>Assumptions revisited</b><p>One confirmed, one rejected; the drift was ROLL in P2–P3. Three lessons. The one decision we would change: pause ROLL in P2.</p></div>
+<div class="note"><span class="n">6 · FUTURE STRATEGY</span><b>Periods 6–8</b><p>Updated SWOT, the single biggest challenge (convert demand into sales), the opportunity we will not pursue, and three KPIs.</p></div>
+</div>
+<p class="btnrow" style="margin-top:18px"><a class="btn primary" href="report.html">Read the full report →</a></p>
+</section>
 
 <section id="notes">
 <p class="eyebrow">Reader's notes</p>
 <h2>What's behind each slide</h2>
 <p class="sub">Short supporting detail for anyone following along in the audience. Pick a slide, or step through with the arrows.</p>
 <div class="notes">
-<div class="note"><span class="n">SLIDE 02</span><b>The setup</b><p>Four firms compete for five customer segments. Gen-Z is the biggest segment (28%), Boomers the smallest (14%) but the most loyal to specialty stores (73% shop there).</p><a href="presentation.html#slide-2">Slide 2 →</a></div>
-<div class="note"><span class="n">SLIDE 03</span><b>Why cost mattered from day one</b><p>At Period 0 ROCK's base cost was 51% of its price and ROLL's was 50%. The retailer takes 30–40% on top. There was no room to advertise our way to profit.</p><a href="presentation.html#slide-3">Slide 3 →</a></div>
-<div class="note"><span class="n">SLIDE 04</span><b>Round 1 in numbers</b><p>SPI 1,000 → 797. Revenue $68M → $56M. Unit share fell from 26% to 17% as we under-built ROCK.</p><a href="presentation.html#slide-4">Slide 4 →</a></div>
-<div class="note"><span class="n">SLIDE 05</span><b>Two R&amp;D projects</b><p>POROCKCRP2 and POROLLCRP2 kept every spec the same and cut base cost from $227 → $160 and $251 → $167. ROCK sold all 222k units it produced.</p><a href="presentation.html#slide-5">Slide 5 →</a></div>
-<div class="note"><span class="n">SLIDE 06</span><b>The breakout</b><p>Profit before tax $22.5M → $40.6M. ROCK's unit cost reached $124 with volume (the experience effect). It out-sold TONE at $445 vs $427.</p><a href="presentation.html#slide-6">Slide 6 →</a></div>
-<div class="note"><span class="n">SLIDE 07</span><b>The ROLL arithmetic</b><p>Shelf price $429, retailer's cut about 35%, so we receive about $279. Unit cost at 12k units: $275. Net: about $4. The consumer panel put ROLL's purchase intent with Boomers at 10% vs TOPS at 45%.</p><a href="presentation.html#slide-7">Slide 7 →</a></div>
-<div class="note"><span class="n">SLIDE 08</span><b>Round 4 decisions</b><p>Entered Nov 29. ROCK 330k units, $6.3M advertising; ROLL paused; 12 reps moved to ROCK; PORBOOM funded in full at $1.41M so it completes this period.</p><a href="presentation.html#slide-8">Slide 8 →</a></div>
-<div class="note"><span class="n">SLIDE 09</span><b>Why PORBOOM should work</b><p>Boomer ideal points sit low on features and design and high on display and power. PORBOOM trims what they don't pay for: 5 features, design 3, cost $146. At $349 that is roughly $60 a unit.</p><a href="presentation.html#slide-9">Slide 9 →</a></div>
-<div class="note"><span class="n">SLIDE 10</span><b>Reading the scoreboard</b><p>SPI rewards cumulative profit and growth. T is ahead on both. M jumped on a 414k-unit volume play at $220. We are second on cumulative profit ($101M).</p><a href="presentation.html#slide-10">Slide 10 →</a></div>
-<div class="note"><span class="n">SLIDE 11</span><b>Lessons, with receipts</b><p>Cost projects: +$19M profit in one round. Sold-out ROCK twice before we raised production enough. ROLL lost $1.1M then $2.4M before we paused it.</p><a href="presentation.html#slide-11">Slide 11 →</a></div>
-<div class="note"><span class="n">SLIDE 12</span><b>Future rounds</b><p>Gen-Z and Millennials are 46% of units and nobody owns them at a mid price. Vodites, the second market, opens later and rewards the first mover.</p><a href="presentation.html#slide-12">Slide 12 →</a></div>
-<div class="note"><span class="n">SOURCES</span><b>Where the numbers come from</b><p>Markstrat company dashboard, production report, market report, industry dashboard, semantic scales and consumer panel, Periods 0–3. Round 4 and 5 results added when they run.</p><a href="presentation.html#slide-1">Start at slide 1 →</a></div>
+<div class="note"><span class="n">SLIDE 02</span><b>The scorecard</b><p>SPI 797 → 1,553; revenue $56.2M → $146.6M; EBT $17.9M → $86.7M; unit share 17% → 21%, value share 24% → 27%. We rank 4th on SPI, 1st on P5 profit, 2nd on cumulative profit ($244M vs. T $249M).</p><a href="presentation.html#slide-2">Slide 2 →</a></div>
+<div class="note"><span class="n">SLIDE 03</span><b>What changed and why</b><p>Targets never changed. ROLL was redesigned, not repriced: semantic scales put its price at 6.2 vs. the Boomer ideal 3.7 and the P3 production report showed $4 a unit. Production became the first decision each week after three sell-outs.</p><a href="presentation.html#slide-3">Slide 3 →</a></div>
+<div class="note"><span class="n">SLIDE 04</span><b>Why ROCK wins</b><p>ROCK sits on the Professionals and Gen-X ideal points. TONE cut from $473 to $415 and still lost $73M of sales. ROCK's margin after the retailer's cut is about $194 a unit; $88.5M contribution in P5.</p><a href="presentation.html#slide-4">Slide 4 →</a></div>
+<div class="note"><span class="n">SLIDE 05</span><b>The four Ps</b><p>Most effective: cost-reduction R&D ($227 → $96 unit cost). Least effective: three periods of advertising on the old ROLL (~$3M) for 10% Boomer intent vs. TOPS 45%.</p><a href="presentation.html#slide-5">Slide 5 →</a></div>
+<div class="note"><span class="n">SLIDE 06</span><b>Assumptions, checked</b><p>From our initial report: 'the ROCK gap is perception, not product' held. 'Boomers will consider ROLL once price perception falls' failed. Our own early-warning signal (ROLL inventory > 10k by P2) fired; we acted one period late.</p><a href="presentation.html#slide-6">Slide 6 →</a></div>
+<div class="note"><span class="n">SLIDE 07</span><b>Lessons with receipts</b><p>Cost projects: EBT $22M → $41M in one period. Capacity: lost sales in P3, P4, P5. Research: the mispricing was visible in P1 semantic scales.</p><a href="presentation.html#slide-7">Slide 7 →</a></div>
+<div class="note"><span class="n">SLIDE 08</span><b>The next three periods</b><p>Where: same segments plus Vodites. How: ROCK premium, ROLL low-cost, a Vodite brand. Execute: +20% capacity a period, second cost project, hold price. Not: the Gen-Z/Millennial volume game against MOST. KPIs: SPI ≥ 2,000; ROCK ≥ 650k with no stock-out; ROLL ≥ $0 then ≥ $5M.</p><a href="presentation.html#slide-8">Slide 8 →</a></div>
+<div class="note"><span class="n">REPORT</span><b>The full Final Strategy Report</b><p>The 4–5 page report follows the course template section by section, with every table filled: performance, evolution, three consequential decisions, customer value, marketing mix, coherence, assumptions, lessons, SWOT and the three-period plan.</p><a href="report.html">Read the report →</a></div>
 </div>
 </section>
 
@@ -513,7 +528,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 </div>
 </section>
 
-<footer><span>Firm RISE · Digital Markstrat · MBA 511 / MAX 504, Stuart School of Business, Fall 2026</span><span>Figures from Markstrat reports through Period 3. Draft for team review.</span></footer>
+<footer><span>Firm RISE · Digital Markstrat · MBA 511 / MAX 504, Stuart School of Business, Fall 2026</span><span>Figures from Markstrat reports through Period 5. Draft for team review.</span></footer>
 </div>
 
 <script>
@@ -561,10 +576,10 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
   function run(){
     var p=+P.value,q=+Q.value*1000,a=+A.value;
     document.getElementById('vP').textContent='$'+p;document.getElementById('vQ').textContent=q.toLocaleString('en-US')+' units';document.getElementById('vA').textContent='$'+a.toFixed(1)+'M';
-    var demand=292000*1.29*Math.pow(445/p,1.8)*(1+0.12*Math.log(a/5.8));
+    var demand=480000*1.08*Math.pow(445/p,1.8)*(1+0.12*Math.log(a/6.5));
     demand=Math.max(0,demand);
     var sold=Math.min(demand,q*1.2);
-    var cost=124*Math.pow(Math.max(sold,50000)/292000,-0.10);
+    var cost=96*Math.pow(Math.max(sold,100000)/480000,-0.10);
     var net=p*0.65, margin=net-cost;
     var rev=sold*net/1e6, contrib=(sold*margin)/1e6-a, inv=Math.max(0,q-sold);
     document.getElementById('oD').textContent=Math.round(demand/1000)+'k';
@@ -573,11 +588,11 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
     document.getElementById('oM').textContent='$'+Math.round(margin);
     document.getElementById('oR').textContent=money(rev);
     document.getElementById('oP').textContent=money(contrib);
-    var v=document.getElementById('oV'),base=43.4;
+    var v=document.getElementById('oV'),base=88.5;
     var txt;
-    if(contrib>base+3)txt='Better than our actual Round 3 contribution of $43.4M. '+(demand>q*1.2?'You sold out, so there was more on the table.':inv>30000?'But '+Math.round(inv/1000)+'k units sit in inventory, and that costs 8% a period.':'Nice balance of volume and margin.');
-    else if(contrib>base-3)txt='About what we actually did in Round 3 ($43.4M).';
-    else txt='Below our Round 3 result of $43.4M. '+(margin<120?'Margin per unit is too thin.':demand<q*0.8?'You built far more than customers want.':'Advertising spend is not paying back.');
+    if(contrib>base+3)txt='Better than ROCK\u2019s actual Period 5 contribution of $88.5M. '+(demand>q*1.2?'You sold out, so there was more on the table.':inv>30000?'But '+Math.round(inv/1000)+'k units sit in inventory, and that costs 8% a period.':'Nice balance of volume and margin.');
+    else if(contrib>base-3)txt='About what ROCK actually earned in Period 5 ($88.5M).';
+    else txt='Below ROCK\u2019s Period 5 result of $88.5M. '+(margin<120?'Margin per unit is too thin.':demand<q*0.8?'You built far more than customers want.':'Advertising spend is not paying back.');
     v.textContent=txt;v.className='verdict '+(contrib>base+3?'good':contrib<base-3?'bad':'');
   }
   [P,Q,A].forEach(function(x){x.addEventListener('input',run)});
@@ -585,7 +600,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
   run();
   // perceptual map
   var X=function(pr){return 80+(pr-1)/6*780},Y=function(pf){return 460-(pf-1)/6*420};
-  var brands=[["ROCK",5.8,5.6,true,"$445 · 292k units · Professionals and Gen-X. Sits on top of its targets' ideal points."],["ROLL",6.2,6.4,true,"$429 · 9.5k units. Perceived as expensive and powerful; Boomers want cheap and simple."],["TONE",5.6,5.5,false,"$427 · 276k units. Our closest rival; cut price in P3 and lost $21M of sales anyway."],["TOPS",4.8,6.3,false,"$334 · 165k units. Owns the Boomer square today."],["MOST",2.6,2.4,false,"$220 · 414k units. The volume play aimed at Gen-Z and Millennials."],["SOLO",3.4,3.6,false,"$293 · 169k units."],["MOVE",3.5,3.5,false,"$294 · 147k units."],["SOFT",2.5,1.4,false,"$218 · 49k units. Lost 66k units in P3."]];
+  var brands=[["ROCK",5.8,5.6,true,"$445 · 480k units, sold out · Professionals and Gen-X. Sits on its targets' ideal points."],["ROLL",4.1,5.3,true,"$349 on PORBOOM · 14k units. Now near the Boomer square; awareness is the gap."],["TONE",5.4,5.5,false,"$415 · 168k units. Cut price twice since P1 and lost $73M of sales."],["TOPS",4.7,6.3,false,"$328 · 136k units. Still owns the Boomer square."],["MOST",2.5,2.4,false,"$212 · 633k units. The volume leader for Gen-Z and Millennials."],["SOLO",3.4,3.6,false,"$281 · 246k units."],["TOLD",3.4,3.8,false,"$278 · 306k units. New in P5, aimed at Millennials."],["SOON",5.5,5.4,false,"$413 · 117k units. New premium entrant (P4)."],["MOOD",5.6,5.6,false,"$422 · 69k units. New premium entrant (P4), close to ROCK."]];
   var segs=[["Professionals",5.2,5.6],["Gen-X",5.6,5.4],["Baby Boomers",3.7,6.3],["Millennials",3.6,3.8],["Gen-Z",2.4,2.2]];
   var ns="http://www.w3.org/2000/svg",gS=document.getElementById('pmSegs'),gB=document.getElementById('pmBrands'),tip=document.getElementById('pmTip');
   segs.forEach(function(sg){var g=document.createElementNS(ns,'g');g.setAttribute('class','seg');var r=document.createElementNS(ns,'rect');r.setAttribute('x',X(sg[1])-7);r.setAttribute('y',Y(sg[2])-7);r.setAttribute('width',14);r.setAttribute('height',14);r.setAttribute('fill','#D08A00');var t=document.createElementNS(ns,'text');var left=(sg[0]==='Gen-Z'||sg[0]==='Gen-X');t.setAttribute('x',X(sg[1])+(left?-11:11));t.setAttribute('text-anchor',left?'end':'start');t.setAttribute('y',Y(sg[2])+(sg[0]==='Gen-X'?24:-10));t.setAttribute('font-size','12');t.setAttribute('fill','var(--fg2)');t.setAttribute('font-family','IBM Plex Mono');t.textContent=sg[0];g.appendChild(r);g.appendChild(t);gS.appendChild(g);});
