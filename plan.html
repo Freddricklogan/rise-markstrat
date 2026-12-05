@@ -81,6 +81,35 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 @media (max-width:900px){.app{grid-template-columns:1fr}.rail{position:static}.grid2{grid-template-columns:1fr}.segs{grid-template-columns:repeat(5,1fr)}}
 @media (prefers-reduced-motion:reduce){.budget .bar i{transition:none}}
 
+
+/* ad studio: the campaign your plan would run */
+.adstudio{padding-bottom:56px}
+.adstudio>.eyebrow{margin-bottom:6px}
+.adstudio h2{font-size:clamp(24px,3vw,32px)}
+.adstudio .lead{color:var(--fg2);max-width:60ch;margin:8px 0 18px}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.ad{border:1px solid var(--line);background:var(--bg);display:grid;min-width:0}
+.ad .poster{position:relative;padding:26px 24px 22px;background:#0F120F;color:#EEF1EA;display:grid;gap:10px;min-height:300px;overflow:hidden}
+.ad[data-b="ROLL"] .poster{background:#F2EFE6;color:#1A1C18}
+.ad .poster .tag{font:500 11px var(--mono);letter-spacing:3px;text-transform:uppercase;opacity:.75}
+.ad .poster h3{font:700 clamp(26px,3.2vw,36px)/1.05 var(--display);letter-spacing:-.5px;max-width:14ch;text-wrap:balance}
+.ad .poster .sub{font-size:15px;max-width:34ch;opacity:.9}
+.ad .poster .foot2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:auto;flex-wrap:wrap}
+.ad .poster .brandname{font:700 28px/1 var(--display);letter-spacing:2px}
+.ad .poster .where{font-size:13px;opacity:.8;max-width:26ch}
+.ad .poster .price{font:700 30px/1 var(--display);padding:8px 12px;background:#4FC487;color:#0B150F}
+.ad[data-b="ROLL"] .poster .price{background:#1A1C18;color:#F2EFE6}
+.ad .poster svg{position:absolute;right:-10px;top:18px;width:150px;height:150px;opacity:.9}
+.ad.off .poster{filter:grayscale(1);opacity:.45}
+.ad .meta{padding:14px 16px;display:grid;gap:8px;font-size:13px;color:var(--fg2)}
+.ad .meta .row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ad .meta b{color:var(--fg);font-weight:600}
+.ad .meter{flex:0 0 110px;height:8px;background:var(--line);position:relative}
+.ad .meter i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.ad .flag{padding-left:10px;border-left:3px solid var(--line);color:var(--fg2)}
+.ad .flag.good{border-left-color:var(--up)}.ad .flag.warn{border-left-color:var(--warn)}.ad .flag.bad{border-left-color:var(--down)}
+.ad .acts{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
+
 /* intro */
 .intro{position:fixed;inset:0;z-index:20;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 .intro[hidden]{display:none}
@@ -212,6 +241,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 <div class="r">
 <a class="btn small" href="index.html">← Home</a>
 <a class="btn small" href="presentation.html">Slides</a>
+<a class="btn small" href="#adstudio">Ad Studio</a>
 <span class="sep" aria-hidden="true"></span>
 <button class="btn small" data-preset="r5">Load our Round 5</button>
 <button class="btn small" data-preset="r6">Load our Round 6 plan</button>
@@ -312,6 +342,14 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 </aside>
 </div>
 
+
+<section class="adstudio" id="adstudio">
+<p class="eyebrow">Ad Studio · generated from your plan</p>
+<h2>The ads your plan would run</h2>
+<p class="lead">Each ad is built from your settings: the audience comes from your target segments, the message from your price, the channels from your media budget, and the "where to buy" line from your sales force. Change a lever above and the ads rewrite themselves.</p>
+<div class="ads" id="ads"></div>
+</section>
+
 <p class="foot">Firm RISE · Team Constellation · MBA 511 / MAX 504, Stuart School of Business. Anchors: Period 5 Markstrat results. Teaching model; your mileage in the real sim will vary. <a href="index.html">Back to the RISE site</a></p>
 </div>
 
@@ -320,7 +358,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   var I=document.getElementById('intro'),step=0;
   var S=[['1 of 3 · The products','Two products, one company','ROCK is the premium Sonite and the best-selling brand in the whole market. ROLL was rebuilt from scratch on a low-cost platform aimed at Baby Boomers.'],
          ['2 of 3 · The story','From 797 to 1,553 in five rounds','We stumbled in Round 1, cut costs in Round 2, took the #1 brand spot in Round 3, paused the money-loser in Round 4 and relaunched it in Round 5. Profit went from $18M to $87M a round.'],
-         ['3 of 3 · How to use it','Now you run the company','Set price, production, advertising, targeting, sales force and R&D for Round 6. Every move updates the results rail on the right. Stay inside the $17.2M budget and try to beat our $86.7M contribution. Load our real Round 5 or Round 6 plan from the top bar to compare.']];
+         ['3 of 3 · How to use it','Now you run the company','Set price, production, advertising, targeting, sales force and R&D for Round 6. Every move updates the results rail on the right. Stay inside the $17.2M budget and try to beat our $86.7M contribution. Load our real Round 5 or Round 6 plan from the top bar to compare, then scroll to the Ad Studio to see the ads your plan would run.']];
   function show(n){step=n;document.querySelectorAll('.intro .scene').forEach(function(x,i){x.classList.toggle('on',i===n)});document.querySelectorAll('.intro .dots i').forEach(function(x,i){x.classList.toggle('on',i===n)});
     document.getElementById('icap').textContent=S[n][0];document.getElementById('ih').textContent=S[n][1];document.getElementById('ip').textContent=S[n][2];document.getElementById('inext').textContent=n<2?'Next →':'Start planning →';}
   function close(){I.hidden=true;try{localStorage.setItem('rise-intro-seen','1')}catch(e){}}
@@ -380,6 +418,49 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
     var rev=sold*net/1000, spend=a+r+reps*0.045+online*0.25;
     return {demand:demand,sold:sold,cost:cost,margin:margin,rev:rev,spend:spend,contrib:sold*margin/1000-spend,inv:Math.max(0,produced+(b==='ROLL'?10:0)-sold),fit:fit};
   }
+
+  // ---- Ad Studio ----
+  var HEAD={
+    ROCK:[['Built for the work that pays.','Your best work, faster.'],['Serious power. Simple to use.','Quality you can count on.'],['Keeps up with everything you juggle.','Power for your busiest years.'],['Make it, share it, ship it.','Create without limits.'],['Go pro before you go pro.','Level up everything.']],
+    ROLL:[['All the essentials for the job.','Gets the job done.'],['Everything you need. Nothing you don’t.','Simple, reliable, ready.'],['Smart value for busy lives.','The practical choice.'],['Big value, no fuss.','Everyday tech at an everyday price.'],['Your first Sonite.','Start here.']]
+  };
+  var adVar={ROCK:0,ROLL:0};
+  function topSegs(b){var w=state.seg[b],t=w.reduce(function(a,x){return a+x},0)||1;return w.map(function(x,i){return [i,Math.round(x/t*100)]}).filter(function(x){return x[1]>0}).sort(function(a,c){return c[1]-a[1]});}
+  function sub(b,p){if(b==='ROCK')return p>=480?'The premium Sonite. No compromises.':p>=420?'Premium performance, priced to lead.':'Premium performance, now within reach.';return p>=380?'Dependable quality at a fair price.':p>=300?'Value that lasts.':'Our lowest price yet.';}
+  function where(sp,ms,on){var w=sp>ms*1.5?'At specialty electronics stores':ms>sp?'At major retailers nationwide':'At specialty and major retailers';return w+(on>=0.5?' and online':'');}
+  function media(a){return a>=8?['National TV, streaming and social',1]:a>=4?['Streaming, social and print',0.7]:a>=1.5?['Targeted social and search',0.45]:a>0?['A few social posts',0.2]:['No paid media; word of mouth only',0]}
+  function icon(b){return b==='ROCK'?'<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="38" y="20" width="74" height="112" rx="10" fill="none" stroke="#4FC487" stroke-width="3"/><rect x="48" y="32" width="54" height="72" rx="3" fill="none" stroke="#4FC487" stroke-width="2" opacity=".6"/><circle cx="75" cy="118" r="6" fill="none" stroke="#4FC487" stroke-width="2"/><path d="M58 60l12 10 22-22" fill="none" stroke="#4FC487" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="38" y="24" width="74" height="104" rx="18" fill="none" stroke="#1A1C18" stroke-width="3"/><circle cx="75" cy="70" r="22" fill="none" stroke="#1A1C18" stroke-width="2.5"/><circle cx="75" cy="70" r="6" fill="#1A1C18"/><rect x="62" y="108" width="26" height="6" rx="3" fill="#1A1C18"/></svg>';}
+  function renderAds(v){
+    var out=[];
+    [['ROCK',v('ROCKp'),v('ROCKa'),v('ROCKr'),v('sfRs'),v('sfRm')],['ROLL',v('ROLLp'),v('ROLLa'),v('ROLLr'),v('sfLs'),v('sfLm')]].forEach(function(x){
+      var b=x[0],p=x[1],a=x[2],r=x[3],on=$('on'+b).checked,segs=topSegs(b),lead=segs.length?segs[0][0]:0;
+      var h=HEAD[b][lead][adVar[b]%2], m=media(a), fit=segFit(b), sharp=Math.min(1,r/(a*0.05+0.01));
+      var aud=segs.slice(0,2).map(function(s){return SEG[s[0]]+' ('+s[1]+'%)'}).join(' and ')||'nobody yet';
+      var flags=[];
+      if(!on)flags.push(['bad','Off sale this round: no campaign runs.']);
+      else{
+        flags.push(fit>=0.85?['good','On target: this audience wants what '+b+' is.']:fit>=0.6?['warn','Partial fit: some of this budget reaches people who won’t buy '+b+'.']:['bad','Off target: '+b+' at $'+p+' doesn’t match '+SEG[lead]+'.']);
+        flags.push(sharp>=0.7?['good','Message tested with advertising research.']:sharp>=0.35?['warn','Message partly tested. More ad research sharpens the copy.']:['bad','Untested message: with this little research, the copy is a guess.']);
+        if(a===0)flags.push(['bad','No media budget: nobody sees this ad.']);
+      }
+      var copy=h+' '+sub(b,p)+' '+b+', $'+p+'. '+where(x[4],x[5],v('sfE'))+'.';
+      out.push('<article class="ad'+(on?'':' off')+'" data-b="'+b+'"><div class="poster">'+icon(b)+
+        '<span class="tag">For '+SEG[lead]+'</span><h3>'+h+'</h3><p class="sub">'+sub(b,p)+'</p>'+
+        '<div class="foot2"><div><div class="brandname">'+b+'</div><div class="where">'+where(x[4],x[5],v('sfE'))+'</div></div><div class="price num">$'+p+'</div></div></div>'+
+        '<div class="meta"><div class="row"><span>Audience</span><b>'+aud+'</b></div>'+
+        '<div class="row"><span>Runs on</span><b>'+m[0]+' · $'+a.toFixed(1)+'M</b></div>'+
+        '<div class="row"><span>Reach</span><span class="meter" aria-label="reach"><i style="width:'+Math.round(m[1]*100)+'%"></i></span></div>'+
+        '<div class="row"><span>Message strength</span><span class="meter" aria-label="message strength"><i style="width:'+Math.round(sharp*100)+'%"></i></span></div>'+
+        flags.map(function(f){return '<div class="flag '+f[0]+'">'+f[1]+'</div>'}).join('')+'</div>'+
+        '<div class="acts"><button class="btn small" data-remix="'+b+'">Try another headline</button><button class="btn small" data-copy="'+encodeURIComponent(copy)+'">Copy ad text</button></div></article>');
+    });
+    $('ads').innerHTML=out.join('');
+  }
+  document.getElementById('ads').addEventListener('click',function(e){
+    var t=e.target.closest('button');if(!t)return;
+    if(t.dataset.remix){adVar[t.dataset.remix]++;run();}
+    if(t.dataset.copy){var txt=decodeURIComponent(t.dataset.copy);var ok=function(){t.textContent='Copied';setTimeout(function(){t.textContent='Copy ad text'},1500)};try{navigator.clipboard.writeText(txt).then(ok,function(){window.prompt('Copy the ad text:',txt)})}catch(_){window.prompt('Copy the ad text:',txt)}}
+  });
   function run(){
     var v=function(id){return +$(id).value};
     $('vROCKp').textContent='$'+v('ROCKp');$('vROCKq').textContent=(v('ROCKq')*1000).toLocaleString('en-US')+' units';$('vROCKa').textContent='$'+v('ROCKa').toFixed(1)+'M';$('vROCKr').textContent='$'+Math.round(v('ROCKr')*1000)+'k';
@@ -421,6 +502,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
     if(contrib>95)add('good','Contribution beats our real Period 5 ($86.7M). If the demand holds, this plan would move RISE up the SPI table.');
     if(!n.length)add('good','Balanced plan. No warnings.');
     $('notes').innerHTML=n.join('');
+    renderAds(v);
     try{localStorage.setItem('rise-plan-live',JSON.stringify(snapshot()))}catch(e){}
   }
   function snapshot(){var o={};document.querySelectorAll('input[type=range],input[type=checkbox]').forEach(function(i){o[i.id]=i.type==='checkbox'?i.checked:i.value});return o}
