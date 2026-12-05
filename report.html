@@ -17,7 +17,7 @@ nav a{color:var(--fg2);text-decoration:none}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
 h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1px}
 h2{font-size:26px;margin:48px 0 10px;padding-top:18px;border-top:2px solid var(--fg)}
-h3{font-size:18px;margin:22px 0 6px}
+h3{font-size:18px;margin:22px 0 6px;color:var(--accent)}
 p{margin:0 0 12px}
 .meta{color:var(--fg2);font-size:15px;margin-top:8px}
 .eyebrow{font:500 12px/1 var(--mono);letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin:28px 0 12px}
@@ -35,16 +35,26 @@ th{font:500 11px var(--mono);letter-spacing:2px;text-transform:uppercase;color:v
 .totop.show{opacity:1;pointer-events:auto}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.dl{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.dl a{font:600 16px var(--body);padding:14px 24px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;position:relative;overflow:hidden}
+.dl a.primary{background:var(--accent);color:var(--accent-ink);animation:glow 2.8s ease-in-out infinite}
+.dl a.primary::after{content:"";position:absolute;top:-60%;left:-40%;width:35%;height:220%;background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.55) 50%,transparent 100%);transform:rotate(18deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-40%}55%{left:130%}100%{left:130%}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(79,196,135,0)}50%{box-shadow:0 0 28px 2px rgba(79,196,135,.45)}}
+@media (prefers-reduced-motion:reduce){.dl a,.dl a::after{animation:none}}
+nav a.pdf{color:var(--accent);font-weight:600}
 </style></head><body>
 <div class="draft">DRAFT</div>
 <a class="totop" id="totop" href="#top">↑ Top</a>
 <div class="wrap" id="top">
-<nav><a class="mark" href="index.html"><i></i>RISE</a><ul><li><a href="index.html">Site</a></li><li><a href="presentation.html">Slides</a></li><li><a href="plan.html">Plan Builder</a></li></ul></nav>
+<nav><a class="mark" href="index.html"><i></i>RISE</a><ul><li><a href="index.html">Site</a></li><li><a href="presentation.html">Slides</a></li><li><a href="plan.html">Plan Builder</a></li><li><a class="pdf" href="downloads/RISE_Final_Marketing_Strategy_Report.pdf" download>Download PDF</a></li></ul></nav>
 
 <header style="padding-top:36px">
 <p class="eyebrow">MBA 511 — Marketing Strategy · Digital Markstrat Simulation</p>
 <h1>Final Marketing Strategy</h1>
 <p class="meta">Team Constellation · Company RISE · Industry Constellation<br>Members: Daheng Wang, Freddrick Logan, Armando Bocanegra<br>Covers Periods 1–5; Period 6 results to be added when the round runs. Figures in $M unless stated; units in thousands.</p>
+<div class="dl"><a class="primary" href="downloads/RISE_Final_Marketing_Strategy_Report.pdf" download>Download the report (PDF, course template)</a><a href="downloads/RISE_Final_Marketing_Strategy_Report.docx" download>Word version</a></div>
 <div class="toc"><a href="#s1">1 Performance</a><a href="#s2">2 Evolution</a><a href="#s3">3 Customer value</a><a href="#s4">4 Marketing mix</a><a href="#s5">5 Coherence &amp; lessons</a><a href="#s6">6 Future strategy</a></div>
 </header>
 

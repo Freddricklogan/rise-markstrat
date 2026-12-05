@@ -235,6 +235,15 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 .film .wedge{position:absolute;right:-10vw;bottom:-10vh;width:60vw;height:60vw;background:#4FC487;opacity:.06;clip-path:polygon(0 100%,100% 0,100% 100%);pointer-events:none}
 @keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.film .on .in1,.film .on .in2,.film .on .in3,.film .on .in4{animation:none}}
+
+/* report CTA */
+.btn.big{font-size:17px;padding:16px 28px;font-weight:600;letter-spacing:.2px}
+.btn.shine{position:relative;overflow:hidden;box-shadow:0 0 0 0 rgba(79,196,135,.0);animation:glow 2.8s ease-in-out infinite}
+.btn.shine::after{content:"";position:absolute;top:-60%;left:-40%;width:35%;height:220%;background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.55) 50%,transparent 100%);transform:rotate(18deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-40%}55%{left:130%}100%{left:130%}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(79,196,135,0)}50%{box-shadow:0 0 28px 2px rgba(79,196,135,.45)}}
+@media (prefers-reduced-motion:reduce){.btn.shine,.btn.shine::after{animation:none}}
+nav a.report{color:var(--accent);font-weight:600}
 </style>
 
 
@@ -258,7 +267,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <div class="wrap" id="top">
 <nav>
 <div class="mark"><i></i>RISE</div>
-<ul><li><a href="plan.html"><b>Plan Builder</b></a></li><li><a href="#run">Run RISE</a></li><li><a href="#position">Positioning</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#products">Products</a></li><li><a href="#story">Story</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#market">Market</a></li><li><a href="#deck">Slides</a></li><li><a href="#report">Report</a></li><li><a href="#notes">Notes</a></li><li><a href="#team">Team</a></li><li><a href="#" id="freplay" title="Replay welcome">▶ Intro</a></li></ul>
+<ul><li><a href="plan.html"><b>Plan Builder</b></a></li><li><a href="#run">Run RISE</a></li><li><a href="#position">Positioning</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#products">Products</a></li><li><a href="#story">Story</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#market">Market</a></li><li><a href="#deck">Slides</a></li><li><a href="#report" class="report">Report</a></li><li><a href="#notes">Notes</a></li><li><a href="#team">Team</a></li><li><a href="#" id="freplay" title="Replay welcome">▶ Intro</a></li></ul>
 </nav>
 
 <header class="hero">
@@ -490,7 +499,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <section id="report">
 <p class="eyebrow">Final Marketing Strategy Report</p>
 <h2>The report, section by section</h2>
-<p class="sub">Written to the course template: six sections, every table completed, 4–5 pages. This is the summary; the full report is its own page.</p>
+<p class="sub">Written to the course template: six sections, every table completed. This is the summary; the full report is its own page, and the PDF download is the document in the professor's format.</p>
 <div class="notes">
 <div class="note"><span class="n">1 · PERFORMANCE</span><b>From P1 to P5</b><p>SPI 797 → 1,553. Two achievements (the #1 brand; a $96 unit cost), two shortfalls (capacity; ROLL), and how much was the market versus the strategy.</p></div>
 <div class="note"><span class="n">2 · EVOLUTION</span><b>Three consequential decisions</b><p>Cost-reduction R&D (repeat), pausing ROLL for PORBOOM (right, one period late), holding $445 while under-building (hold price, build more).</p></div>
@@ -499,7 +508,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--fg2);font
 <div class="note"><span class="n">5 · COHERENCE & LESSONS</span><b>Assumptions revisited</b><p>One confirmed, one rejected; the drift was ROLL in P2–P3. Three lessons. The one decision we would change: pause ROLL in P2.</p></div>
 <div class="note"><span class="n">6 · FUTURE STRATEGY</span><b>Periods 6–8</b><p>Updated SWOT, the single biggest challenge (convert demand into sales), the opportunity we will not pursue, and three KPIs.</p></div>
 </div>
-<p class="btnrow" style="margin-top:18px"><a class="btn primary" href="report.html">Read the full report →</a></p>
+<p class="btnrow" style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn primary big shine" href="report.html">Read the full report →</a><a class="btn big" href="downloads/RISE_Final_Marketing_Strategy_Report.pdf" download>Download PDF</a><a class="btn big" href="downloads/RISE_Final_Marketing_Strategy_Report.docx" download>Word</a></p>
 </section>
 
 <section id="notes">
