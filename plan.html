@@ -1,0 +1,296 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RISE Plan Builder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a decision console. Left: the levers (brands, team, studies, R&D). Right: a sticky results rail with budget, P&L and coach notes. */
+:root{
+  --bg:#F6F7F4; --bg2:#ECEEE8; --fg:#121412; --fg2:#4C524B; --line:#D4D8CF;
+  --accent:#1E7F4F; --accent-ink:#FFFFFF; --up:#1E7F4F; --down:#B4432B; --warn:#B27A00;
+  --display:'Space Grotesk',Arial,sans-serif; --body:'IBM Plex Sans',Arial,sans-serif; --mono:'IBM Plex Mono',Courier New,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F120F;--bg2:#171B17;--fg:#EEF1EA;--fg2:#A9B1A6;--line:#2A302A;--accent:#4FC487;--accent-ink:#0B150F;--up:#4FC487;--down:#E07A62;--warn:#E0B254;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F120F;--bg2:#171B17;--fg:#EEF1EA;--fg2:#A9B1A6;--line:#2A302A;--accent:#4FC487;--accent-ink:#0B150F;--up:#4FC487;--down:#E07A62;--warn:#E0B254;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
+h2{font-size:22px}
+h3{font-size:16px}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+.draft{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));font:600 12px/1 var(--mono);letter-spacing:3px;padding:8px 12px;border:1px solid var(--fg);background:var(--bg);z-index:5}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.mark{font:700 24px/1 var(--display);letter-spacing:-1px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.mark i{display:inline-block;width:14px;height:24px;background:var(--accent);clip-path:polygon(0 100%,100% 0,100% 100%)}
+nav .r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:500 14px var(--body);padding:8px 14px;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.head{padding-block:28px 18px}
+.head p{color:var(--fg2);max-width:52em;margin-top:8px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.app{display:grid;grid-template-columns:1.25fr .85fr;gap:24px;align-items:start;padding-bottom:60px}
+.levers{display:grid;gap:18px;min-width:0}
+.panel{border:1px solid var(--line);background:var(--bg);min-width:0}
+.panel>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.panel>header small{color:var(--fg2);font-size:13px}
+.panel .body{padding:16px;display:grid;gap:14px}
+.ctl{display:grid;gap:4px;font-size:13px;color:var(--fg2)}
+.ctl b{display:flex;justify-content:space-between;color:var(--fg);font-family:var(--display);font-size:15px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.seg{display:grid;gap:4px;font-size:12px;color:var(--fg2);text-align:center}
+.seg b{font-family:var(--mono);font-size:13px;color:var(--fg)}
+.seg input[type=range]{writing-mode:horizontal-tb}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px}
+.toggle input{accent-color:var(--accent);width:16px;height:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;padding:6px 10px;border:1px solid var(--line);cursor:pointer;background:var(--bg);color:var(--fg);display:flex;gap:6px;align-items:center}
+.chip input{accent-color:var(--accent)}
+.chip small{color:var(--fg2);font-family:var(--mono)}
+.off .body{opacity:.45;pointer-events:none}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);display:grid;gap:16px;min-width:0}
+.budget{padding:14px 16px}
+.budget .bar{height:10px;background:var(--line);position:relative;margin:8px 0 6px;overflow:hidden}
+.budget .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);transition:width .35s}
+.budget .bar i.over{background:var(--down)}
+.budget .row{display:flex;justify-content:space-between;font-size:13px;color:var(--fg2)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.kpi{background:var(--bg);padding:12px 14px;min-width:0}
+.kpi b{display:block;font:700 24px/1 var(--display)}
+.kpi small{display:block;color:var(--fg2);font-size:12px;margin-top:4px}
+.pl{width:100%;border-collapse:collapse;font-size:13px}
+.pl th,.pl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}
+.pl th:first-child,.pl td:first-child{text-align:left}
+.pl th{font:500 11px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--fg2)}
+.pl tr.tot td{font-weight:600;border-top:2px solid var(--fg)}
+.up{color:var(--up)}.down{color:var(--down)}.warn{color:var(--warn)}
+.notes{padding:14px 16px;display:grid;gap:8px}
+.note{font-size:14px;padding-left:12px;border-left:3px solid var(--line)}
+.note.good{border-left-color:var(--up)}.note.bad{border-left-color:var(--down)}.note.warn{border-left-color:var(--warn)}
+.spi{display:flex;align-items:baseline;gap:10px;padding:14px 16px}
+.spi b{font:700 40px/1 var(--display)}
+.spi span{color:var(--fg2);font-size:13px}
+.compare{font-size:13px;color:var(--fg2);padding:0 16px 14px}
+.foot{padding-block:24px;border-top:1px solid var(--line);color:var(--fg2);font-size:13px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.rail{position:static}.grid2{grid-template-columns:1fr}.segs{grid-template-columns:repeat(5,1fr)}}
+@media (prefers-reduced-motion:reduce){.budget .bar i{transition:none}}
+</style></head><body>
+<div class="draft">DRAFT</div>
+<div class="wrap">
+<nav>
+<a class="mark" href="index.html"><i></i>RISE</a>
+<div class="r">
+<button class="btn small" data-preset="r5">Load our Round 5</button>
+<button class="btn small" data-preset="r6">Load our Round 6 plan</button>
+<button class="btn small" id="reset">Reset</button>
+<button class="btn small primary" id="save">Save my plan</button>
+</div>
+</nav>
+
+<header class="head">
+<p class="eyebrow">Plan Builder · Round 6 · Budget $17.2M</p>
+<h1>Run Firm RISE's marketing plan yourself</h1>
+<p>Every lever the team sets each Sunday night: product, price, production, promotion, targeting, sales force, research and R&amp;D investment. The results rail updates as you move anything. The model is a teaching approximation anchored on Period 5 results, not the real simulator; the sim is less forgiving.</p>
+</header>
+
+<div class="app">
+<div class="levers">
+
+<section class="panel" id="pROCK">
+<header><div><h2>ROCK</h2><small>Premium Sonite · Professionals and Gen-X · P5: 480k sold (sold out), cost $96, contribution $88.5M</small></div><label class="toggle"><input type="checkbox" id="onROCK" checked> On sale</label></header>
+<div class="body">
+<div class="grid2">
+<label class="ctl"><b><span>Price</span><span id="vROCKp" class="num"></span></b><input type="range" id="ROCKp" min="380" max="540" step="5" value="445"></label>
+<label class="ctl"><b><span>Production plan</span><span id="vROCKq" class="num"></span></b><input type="range" id="ROCKq" min="200" max="800" step="10" value="580"></label>
+<label class="ctl"><b><span>Advertising media</span><span id="vROCKa" class="num"></span></b><input type="range" id="ROCKa" min="0" max="12" step="0.1" value="7.5"></label>
+<label class="ctl"><b><span>Advertising research</span><span id="vROCKr" class="num"></span></b><input type="range" id="ROCKr" min="0" max="1" step="0.05" value="0.3"></label>
+</div>
+<div class="ctl"><b><span>Target segments (share of advertising)</span><span id="vROCKseg" class="num"></span></b>
+<div class="segs" id="segROCK"></div></div>
+</div>
+</section>
+
+<section class="panel" id="pROLL">
+<header><div><h2>ROLL</h2><small>Low-cost Sonite on PORBOOM · Baby Boomers · P5: 14k sold, 10k in stock, cost $201, lost $1.3M</small></div><label class="toggle"><input type="checkbox" id="onROLL" checked> On sale</label></header>
+<div class="body">
+<div class="grid2">
+<label class="ctl"><b><span>Price</span><span id="vROLLp" class="num"></span></b><input type="range" id="ROLLp" min="250" max="450" step="5" value="329"></label>
+<label class="ctl"><b><span>Production plan</span><span id="vROLLq" class="num"></span></b><input type="range" id="ROLLq" min="0" max="120" step="5" value="10"></label>
+<label class="ctl"><b><span>Advertising media</span><span id="vROLLa" class="num"></span></b><input type="range" id="ROLLa" min="0" max="5" step="0.1" value="1"></label>
+<label class="ctl"><b><span>Advertising research</span><span id="vROLLr" class="num"></span></b><input type="range" id="ROLLr" min="0" max="0.5" step="0.05" value="0.1"></label>
+</div>
+<div class="ctl"><b><span>Target segments (share of advertising)</span><span id="vROLLseg" class="num"></span></b>
+<div class="segs" id="segROLL"></div></div>
+</div>
+</section>
+
+<section class="panel">
+<header><div><h2>Sales force</h2><small>Full-time reps by channel · $45k each per period · 72 today</small></div></header>
+<div class="body">
+<div class="grid2">
+<label class="ctl"><b><span>ROCK · specialty stores</span><span id="vsfRs" class="num"></span></b><input type="range" id="sfRs" min="0" max="80" step="1" value="50"></label>
+<label class="ctl"><b><span>ROCK · mass merchandisers</span><span id="vsfRm" class="num"></span></b><input type="range" id="sfRm" min="0" max="40" step="1" value="18"></label>
+<label class="ctl"><b><span>ROLL · specialty stores</span><span id="vsfLs" class="num"></span></b><input type="range" id="sfLs" min="0" max="40" step="1" value="9"></label>
+<label class="ctl"><b><span>ROLL · mass merchandisers</span><span id="vsfLm" class="num"></span></b><input type="range" id="sfLm" min="0" max="20" step="1" value="3"></label>
+<label class="ctl"><b><span>Online channels (both brands)</span><span id="vsfE" class="num"></span></b><input type="range" id="sfE" min="0" max="1" step="0.05" value="0.3"></label>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<header><div><h2>Investments</h2><small>R&amp;D that pays back next round, and the studies that tell you what happened</small></div></header>
+<div class="body">
+<label class="ctl"><b><span>ROCK cost-reduction project (target base cost)</span><span id="vrd" class="num"></span></b><input type="range" id="rd" min="0" max="6" step="1" value="3"><span id="rdNote"></span></label>
+<label class="ctl"><b><span>Vodites entry project (new market)</span><span id="vvod" class="num"></span></b><input type="range" id="vod" min="0" max="5" step="0.5" value="0"><span id="vodNote"></span></label>
+<div class="ctl"><b><span>Market research studies</span><span id="vstud" class="num"></span></b>
+<div class="chips" id="studies"></div></div>
+</div>
+</section>
+
+</div>
+
+<aside class="rail">
+<div class="panel budget">
+<div class="row"><span>Budget used</span><span id="bUsed" class="num"></span></div>
+<div class="bar"><i id="bBar"></i></div>
+<div class="row"><span id="bLeft"></span><span>of $17.2M</span></div>
+</div>
+<div class="panel"><div class="kpis">
+<div class="kpi"><b id="kUnits" class="num"></b><small>Units sold (both brands)</small></div>
+<div class="kpi"><b id="kRev" class="num"></b><small>Revenue to RISE</small></div>
+<div class="kpi"><b id="kContrib" class="num"></b><small>Contribution after marketing</small></div>
+<div class="kpi"><b id="kShare" class="num"></b><small>Unit share of Sonites</small></div>
+</div>
+<div class="spi"><b id="kSpi" class="num"></b><span>projected SPI <span id="kSpiD"></span> · from 1,553</span></div>
+<div class="compare" id="cmp"></div>
+</div>
+<div class="panel"><header><h3>Brand P&amp;L (projected, $M)</h3></header>
+<table class="pl"><tr><th></th><th>ROCK</th><th>ROLL</th></tr>
+<tr><td>Demand (k units)</td><td id="dR"></td><td id="dL"></td></tr>
+<tr><td>Sold (k units)</td><td id="sR"></td><td id="sL"></td></tr>
+<tr><td>Unit cost</td><td id="cR"></td><td id="cL"></td></tr>
+<tr><td>Margin per unit</td><td id="mR"></td><td id="mL"></td></tr>
+<tr><td>Revenue</td><td id="rR"></td><td id="rL"></td></tr>
+<tr><td>Marketing spend</td><td id="xR"></td><td id="xL"></td></tr>
+<tr class="tot"><td>Contribution</td><td id="pR"></td><td id="pL"></td></tr>
+</table></div>
+<div class="panel"><header><h3>Coach's notes</h3></header><div class="notes" id="notes"></div></div>
+</aside>
+</div>
+
+<p class="foot">Firm RISE · Team Constellation · MBA 511 / MAX 504, Stuart School of Business. Anchors: Period 5 Markstrat results. Teaching model; your mileage in the real sim will vary. <a href="index.html">Back to the RISE site</a></p>
+</div>
+
+<script>
+(function(){
+  var SEG=['Professionals','Baby Boomers','Gen-X','Millennials','Gen-Z'];
+  var SEGSHORT=['Pros','Boomers','Gen-X','Millen.','Gen-Z'];
+  var SEGSIZE=[0.20,0.14,0.20,0.18,0.28];
+  // how well each brand fits each segment (0-1), from semantic scales / ideal points
+  var FIT={ROCK:[1.0,0.35,0.95,0.45,0.15], ROLL:[0.35,0.95,0.4,0.5,0.3]};
+  var STUDIES=[['Industry benchmarking',36],['Consumer survey',72],['Consumer panel',119],['Distribution panel',72],['Semantic scales',12],['Multidimensional scaling',42],['Market forecast',24],['Competitive advertising',36],['Competitive commercial team',18],['Commercial team experiment',42]];
+  var BUDGET=17.2, MARKET=2294*1.05; // k units next period
+  var $=function(id){return document.getElementById(id)};
+  var state={seg:{ROCK:[55,0,45,0,0],ROLL:[10,90,0,0,0]},studies:STUDIES.map(function(){return true})};
+
+  // build segment sliders
+  ['ROCK','ROLL'].forEach(function(b){
+    var box=$('seg'+b);SEG.forEach(function(s,i){
+      var d=document.createElement('label');d.className='seg';
+      d.innerHTML='<span>'+SEGSHORT[i]+'</span><b class="num" id="sv'+b+i+'"></b><input type="range" min="0" max="100" step="5" id="s'+b+i+'" value="'+state.seg[b][i]+'" aria-label="'+b+' advertising share to '+s+'">';
+      box.appendChild(d);
+      d.querySelector('input').addEventListener('input',function(){state.seg[b][i]=+this.value;run();});
+    });
+  });
+  var sb=$('studies');STUDIES.forEach(function(s,i){
+    var l=document.createElement('label');l.className='chip';l.innerHTML='<input type="checkbox" id="st'+i+'" checked> '+s[0]+' <small>$'+s[1]+'k</small>';
+    sb.appendChild(l);l.querySelector('input').addEventListener('change',function(){state.studies[i]=this.checked;run();});
+  });
+
+  var RD=[0,0.4,0.8,1.3,1.9,2.6,3.4], RDCOST=[177,172,167,160,153,147,142];
+  function money(v){return (v<0?'−':'')+'$'+Math.abs(v).toFixed(1)+'M'}
+  function k(v){return Math.round(v)+'k'}
+  function segFit(b){var w=state.seg[b],t=w.reduce(function(a,x){return a+x},0)||1;var f=0;for(var i=0;i<5;i++)f+=(w[i]/t)*FIT[b][i];return f;}
+  function brand(b,on,p,q,a,r,reps,online,costBase){
+    var ref=b==='ROCK'?{p:445,q:480,a:6.5,cost:96,base:177,elas:1.8}:{p:349,q:14,a:1.0,cost:201,base:150,elas:2.2};
+    if(!on)return {demand:0,sold:0,cost:0,margin:0,rev:0,spend:0,contrib:0,inv:0,fit:0};
+    var fit=segFit(b), fitRef=b==='ROCK'?0.98:0.89;
+    var growth=b==='ROCK'?1.08:1.0;
+    var ad=1+0.12*Math.log((a+0.05)/(ref.a+0.05));
+    var sf=1+0.08*Math.log((reps+2)/(b==='ROCK'?66:14))+0.03*online;
+    var demand=ref.q*growth*Math.pow(ref.p/p,ref.elas)*ad*sf*(fit/fitRef);
+    if(b==='ROLL')demand=Math.max(demand, 4);
+    var cap=q*1.2 + (b==='ROLL'?10:0);
+    var sold=Math.min(demand,cap);
+    var produced=Math.min(Math.max(q*0.8,sold-(b==='ROLL'?10:0)),q*1.2);
+    var base=costBase||ref.base;
+    var cost=b==='ROCK'?base*Math.pow(Math.max(produced,100)/480,-0.12)*(96/177):base*Math.pow(Math.max(produced,8)/24,-0.18)*(201/150);
+    cost=Math.max(cost,base*0.5);
+    var net=p*0.65, margin=net-cost;
+    var rev=sold*net/1000, spend=a+r+reps*0.045+online*0.25;
+    return {demand:demand,sold:sold,cost:cost,margin:margin,rev:rev,spend:spend,contrib:sold*margin/1000-spend,inv:Math.max(0,produced+(b==='ROLL'?10:0)-sold),fit:fit};
+  }
+  function run(){
+    var v=function(id){return +$(id).value};
+    $('vROCKp').textContent='$'+v('ROCKp');$('vROCKq').textContent=(v('ROCKq')*1000).toLocaleString('en-US')+' units';$('vROCKa').textContent='$'+v('ROCKa').toFixed(1)+'M';$('vROCKr').textContent='$'+Math.round(v('ROCKr')*1000)+'k';
+    $('vROLLp').textContent='$'+v('ROLLp');$('vROLLq').textContent=(v('ROLLq')*1000).toLocaleString('en-US')+' units';$('vROLLa').textContent='$'+v('ROLLa').toFixed(1)+'M';$('vROLLr').textContent='$'+Math.round(v('ROLLr')*1000)+'k';
+    ['ROCK','ROLL'].forEach(function(b){var t=0;for(var i=0;i<5;i++){$('sv'+b+i).textContent=state.seg[b][i]+'%';t+=state.seg[b][i];}$('v'+b+'seg').textContent=t+'%'+(t!==100?' (normalized)':'');});
+    $('vsfRs').textContent=v('sfRs')+' reps';$('vsfRm').textContent=v('sfRm')+' reps';$('vsfLs').textContent=v('sfLs')+' reps';$('vsfLm').textContent=v('sfLm')+' reps';$('vsfE').textContent='$'+Math.round(v('sfE')*500)+'k';
+    var rd=v('rd');$('vrd').textContent=rd?'$'+RDCOST[rd]+' · $'+RD[rd].toFixed(1)+'M':'none';$('rdNote').textContent=rd?'Completes this round; lowers ROCK’s base cost from $177 to $'+RDCOST[rd]+' from Round 7.':'ROCK stays on POROCKCRP2 (base $177).';
+    var vod=v('vod');$('vvod').textContent=vod?'$'+vod.toFixed(1)+'M':'none';$('vodNote').textContent=vod>=3?'Enough to finish a Vodite product this round; launch in Round 7 if there is one.':vod>0?'Partial funding: project carries over, nothing launches next round.':'Not entering Vodites ($88M market, M and S already in).';
+    var stud=0;STUDIES.forEach(function(s,i){if(state.studies[i])stud+=s[1]});$('vstud').textContent='$'+stud+'k';
+    $('pROCK').classList.toggle('off',!$('onROCK').checked);$('pROLL').classList.toggle('off',!$('onROLL').checked);
+    var R=brand('ROCK',$('onROCK').checked,v('ROCKp'),v('ROCKq'),v('ROCKa'),v('ROCKr'),v('sfRs')+v('sfRm'),v('sfE'),null);
+    var L=brand('ROLL',$('onROLL').checked,v('ROLLp'),v('ROLLq'),v('ROLLa'),v('ROLLr'),v('sfLs')+v('sfLm'),v('sfE'),null);
+    var used=R.spend+L.spend+RD[rd]+vod+stud/1000;
+    var left=BUDGET-used;
+    $('bUsed').textContent=money(used);$('bLeft').textContent=(left<0?'Over by '+money(-left):money(left)+' unallocated');
+    var bar=$('bBar');bar.style.width=Math.min(100,used/BUDGET*100)+'%';bar.className=left<0?'over':'';
+    var sold=R.sold+L.sold, rev=R.rev+L.rev, contrib=R.contrib+L.contrib;
+    $('kUnits').textContent=k(sold);$('kRev').textContent=money(rev);$('kContrib').textContent=money(contrib);$('kContrib').className='num '+(contrib>=86.7?'up':'');
+    $('kShare').textContent=(sold/MARKET*100).toFixed(1)+'%';
+    var spi=Math.round(1553*(1+0.55*(contrib-86.7)/86.7+0.15*(rev-146.6)/146.6+(rd?0.02:0)+(vod>=3?0.03:0)-(left<0?0.1:0)));
+    $('kSpi').textContent=spi.toLocaleString('en-US');var d=spi-1553;$('kSpiD').textContent=(d>=0?'+':'')+d;$('kSpi').className='num '+(d>=0?'up':'down');
+    $('cmp').textContent='Our actual Period 5: 494k units, $146.6M revenue, $86.7M contribution, SPI 1,553. Leaders: M 2,450 · S 1,781 · T 1,602.';
+    var set=function(id,t,c){var e=$(id);e.textContent=t;e.className=c||''};
+    set('dR',k(R.demand));set('dL',k(L.demand));set('sR',k(R.sold)+(R.demand>R.sold+0.5?' ⚠':''),R.demand>R.sold+0.5?'warn':'');set('sL',k(L.sold)+(L.demand>L.sold+0.5?' ⚠':''),L.demand>L.sold+0.5?'warn':'');
+    set('cR',R.sold?'$'+Math.round(R.cost):'—');set('cL',L.sold?'$'+Math.round(L.cost):'—');set('mR',R.sold?'$'+Math.round(R.margin):'—',R.margin<0?'down':'');set('mL',L.sold?'$'+Math.round(L.margin):'—',L.margin<0?'down':'');
+    set('rR',money(R.rev));set('rL',money(L.rev));set('xR',money(R.spend));set('xL',money(L.spend));set('pR',money(R.contrib),R.contrib>=0?'up':'down');set('pL',money(L.contrib),L.contrib>=0?'up':'down');
+    // coach
+    var n=[];function add(c,t){n.push('<div class="note '+c+'">'+t+'</div>')}
+    if(left<0)add('bad','You are over budget by '+money(-left)+'. The sim will not accept this plan; cut advertising, reps or R&D.');
+    if(R.demand>R.sold+0.5)add('warn','ROCK sells out: '+k(R.demand-R.sold)+' customers walked away. Raise production or price.');
+    if(R.inv>30)add('warn','ROCK inventory of '+k(R.inv)+' costs 8% a period to hold. Trim production or spend to sell it.');
+    if($('onROCK').checked&&v('ROCKp')>480)add('warn','At $'+v('ROCKp')+' ROCK drifts above the Professionals ideal price point; TONE and MOOD pick up the gap.');
+    if(L.sold&&L.margin<0)add('bad','ROLL loses $'+Math.round(-L.margin)+' on every unit at $'+v('ROLLp')+'. Price above about $'+Math.round((L.cost+5)/0.65)+' or stop producing.');
+    if($('onROLL').checked&&L.demand>L.sold+0.5)add('warn','ROLL is capacity-limited: '+k(L.demand-L.sold)+' Boomers wanted one you did not build.');
+    if($('onROLL').checked&&state.seg.ROLL[1]<60)add('warn','ROLL is built for Boomers. Less than 60% of its advertising on them wastes the PORBOOM redesign.');
+    if($('onROCK').checked&&(state.seg.ROCK[0]+state.seg.ROCK[2])<70)add('warn','ROCK’s buyers are Professionals and Gen-X. Advertising to other segments at a $445 price point converts poorly.');
+    if(!rd)add('warn','No cost-reduction project. At 500k+ units, every $10 off ROCK’s base cost is about $5M a round.');
+    if(stud<300)add('warn','You dropped research studies. You will decide Round 7 without seeing what customers thought of Round 6.');
+    if(contrib>95)add('good','Contribution beats our real Period 5 ($86.7M). If the demand holds, this plan would move RISE up the SPI table.');
+    if(!n.length)add('good','Balanced plan. No warnings.');
+    $('notes').innerHTML=n.join('');
+    try{localStorage.setItem('rise-plan-live',JSON.stringify(snapshot()))}catch(e){}
+  }
+  function snapshot(){var o={};document.querySelectorAll('input[type=range],input[type=checkbox]').forEach(function(i){o[i.id]=i.type==='checkbox'?i.checked:i.value});return o}
+  function restore(o){Object.keys(o).forEach(function(id){var e=$(id);if(!e)return;if(e.type==='checkbox')e.checked=o[id];else e.value=o[id];});['ROCK','ROLL'].forEach(function(b){for(var i=0;i<5;i++)state.seg[b][i]=+$('s'+b+i).value});STUDIES.forEach(function(s,i){state.studies[i]=$('st'+i).checked});run();}
+  var PRESETS={
+    r5:{onROCK:true,ROCKp:445,ROCKq:400,ROCKa:6.5,ROCKr:0.3,sROCK0:55,sROCK1:0,sROCK2:45,sROCK3:0,sROCK4:0,onROLL:true,ROLLp:349,ROLLq:30,ROLLa:1,ROLLr:0.12,sROLL0:10,sROLL1:90,sROLL2:0,sROLL3:0,sROLL4:0,sfRs:44,sfRm:16,sfLs:9,sfLm:3,sfE:0.3,rd:0,vod:0},
+    r6:{onROCK:true,ROCKp:455,ROCKq:580,ROCKa:7.5,ROCKr:0.3,sROCK0:55,sROCK1:0,sROCK2:45,sROCK3:0,sROCK4:0,onROLL:true,ROLLp:329,ROLLq:10,ROLLa:1,ROLLr:0.1,sROLL0:0,sROLL1:100,sROLL2:0,sROLL3:0,sROLL4:0,sfRs:50,sfRm:18,sfLs:9,sfLm:3,sfE:0.3,rd:3,vod:0}
+  };
+  document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var p=PRESETS[b.dataset.preset];STUDIES.forEach(function(s,i){p['st'+i]=true});restore(p);});});
+  $('reset').addEventListener('click',function(){var p=JSON.parse(JSON.stringify(PRESETS.r6));STUDIES.forEach(function(s,i){p['st'+i]=true});restore(p);});
+  $('save').addEventListener('click',function(){try{localStorage.setItem('rise-plan-saved',JSON.stringify(snapshot()));this.textContent='Saved on this device';var t=this;setTimeout(function(){t.textContent='Save my plan'},1800);}catch(e){this.textContent='Could not save'}});
+  document.querySelectorAll('input[type=range],input[type=checkbox]').forEach(function(i){if(!i.id.match(/^s(ROCK|ROLL)\d$/)&&!i.id.match(/^st\d/))i.addEventListener('input',run)});
+  var saved=null;try{saved=JSON.parse(localStorage.getItem('rise-plan-saved')||'null')}catch(e){}
+  if(saved)restore(saved);else run();
+})();
+</script>
+
+</body></html>
