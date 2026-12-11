@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beat RISE</title>
+<meta name="description" content="Six rounds in six minutes: run ROCK and ROLL against Firm RISE's real Markstrat results.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F6F7F4;--bg2:#ECEEE8;--fg:#121412;--fg2:#4C524B;--line:#D4D8CF;--accent:#1E7F4F;--accent-ink:#fff;--bad:#B23A2E;--display:'Space Grotesk',Arial,sans-serif;--body:'IBM Plex Sans',Arial,sans-serif;--mono:'IBM Plex Mono',Courier New,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F120F;--bg2:#171B17;--fg:#EEF1EA;--fg2:#A9B1A6;--line:#2A302A;--accent:#4FC487;--accent-ink:#0B150F;--bad:#E07A6E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F120F;--bg2:#171B17;--fg:#EEF1EA;--fg2:#A9B1A6;--line:#2A302A;--accent:#4FC487;--accent-ink:#0B150F;--bad:#E07A6E;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.mark{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:1px;display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none}
+.mark i{display:inline-block;width:14px;height:24px;background:var(--accent);clip-path:polygon(0 100%,100% 0,100% 100%)}
+nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;font-size:15px}nav a{color:var(--fg2);text-decoration:none}nav a.on{color:var(--accent);font-weight:600}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,60px);font-weight:700}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:18px;color:var(--accent)}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{font:600 15px var(--body);padding:12px 20px;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;border-radius:0}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.big{font-size:18px;padding:16px 28px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.screen{display:none;padding-block:40px 80px}.screen.on{display:block}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);background:var(--bg2);padding:22px}
+.ctl{margin:18px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:15px;color:var(--fg2);margin-bottom:6px}
+.ctl label b{color:var(--fg);font-family:var(--mono);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.tog{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tog button{font:500 14px var(--body);padding:9px 14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.tog button.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.tog button:disabled{opacity:.4;cursor:default}
+.hint{font-size:14px;color:var(--fg2);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.kpi{border-top:3px solid var(--accent);padding-top:8px}.kpi b{display:block;font:500 26px var(--mono)}.kpi small{color:var(--fg2);font-size:13px}
+.kpi.bad{border-top-color:var(--bad)}
+.race{margin-top:8px}
+.race svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--fg2);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.log{font-size:15px;line-height:1.55;border-left:4px solid var(--accent);padding:8px 14px;background:var(--bg);margin-top:14px}
+.log.bad{border-left-color:var(--bad)}
+.roundtag{font:500 13px var(--mono);letter-spacing:2px;color:var(--fg2)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font:500 11px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--accent)}td.num{text-align:right}th.r{text-align:right}
+.you td{font-weight:600;background:var(--bg)}
+.lesson{border:1px solid var(--line);padding:16px 18px;margin-top:14px;background:var(--bg2)}
+.lesson b{color:var(--accent)}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+code.code{font-family:var(--mono);background:var(--bg2);padding:10px 14px;border:1px solid var(--line);font-size:15px;user-select:all}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+@media (max-width:700px){.steps{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+.step{border-top:3px solid var(--accent);padding-top:10px;font-size:15px;color:var(--fg2)}.step b{display:block;color:var(--fg);font-family:var(--display);font-size:18px;margin-bottom:4px}
+.draft{position:fixed;right:18px;bottom:18px;font:600 12px var(--mono);letter-spacing:3px;border:1px solid var(--fg);padding:8px 12px;background:var(--bg);z-index:5}
+@media (prefers-reduced-motion:no-preference){.fade{animation:fd .5s ease}}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style></head><body>
+<div class="wrap">
+<nav><a class="mark" href="index.html"><i></i>RISE</a><ul><li><a href="index.html">Site</a></li><li><a href="plan.html">Plan Builder</a></li><li><a href="presentation.html">Slides</a></li><li><a href="report.html">Report</a></li><li><a class="on" href="game.html">Beat RISE</a></li></ul></nav>
+
+<!-- INTRO -->
+<section id="intro" class="screen on">
+<p class="eyebrow">A game · six rounds · about six minutes</p>
+<h1>Beat RISE.</h1>
+<p style="font-size:19px;max-width:720px;margin-top:14px">You run Firm RISE from Period 1. Each round you set ROCK's price, production and advertising, and decide what to do about ROLL and the cost project. The same market, the same rivals, the same traps we fell into. Your share price races our real one. Finish above <b class="num">1,553</b> and you beat us.</p>
+<div class="steps">
+<div class="step"><b>Price it</b>Customers in our segments pay for fit, but demand falls as price rises. The retailer keeps about a third.</div>
+<div class="step"><b>Build it</b>Sell out and you leave money on the table, and some customers don't come back. Over-build and you pay to hold it.</div>
+<div class="step"><b>Fix ROLL</b>Our second product lost money for four periods. Pause it, rebuild it, or keep feeding it. Your call.</div>
+</div>
+<p><button class="btn primary big" id="start">Start Period 1 →</button> <a class="btn big" href="index.html#story" style="text-decoration:none;display:inline-block">How RISE actually played it</a></p>
+<p class="hint" style="margin-top:18px">A teaching toy, not the sim. The model is a simplification of Markstrat's own levers, calibrated to RISE's real results. Nothing is saved on a server; your score lives in the link you share.</p>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="screen">
+<div class="grid">
+<div>
+<p class="roundtag" id="rtag">PERIOD 1 OF 6</p>
+<h2 id="rtitle">Your first decisions</h2>
+<p class="hint" id="rbrief"></p>
+<div class="panel">
+<div class="ctl"><label>ROCK retail price <b id="vP">$445</b></label><input type="range" id="p" min="350" max="540" step="5" value="445"><div class="hint">Professionals' ideal is about $445–$460. TONE sits at $415, MOOD at $422.</div></div>
+<div class="ctl"><label>ROCK production <b id="vU">300k units</b></label><input type="range" id="u" min="100" max="900" step="10" value="300"><div class="hint" id="demandHint">Last period you sold —.</div><div class="hint" id="est" style="color:var(--accent)"></div></div>
+<div class="ctl"><label>ROCK advertising <b id="vA">$5.0M</b></label><input type="range" id="a" min="1" max="12" step="0.5" value="5"><div class="hint">Awareness compounds. Above ~$8M the next dollar buys very little.</div></div>
+<div class="ctl"><label>Cost-reduction project <b id="vC">not funded</b></label><div class="tog"><button id="cost">Fund it this period ($1.4M, cost −15% from next period)</button></div></div>
+<div class="ctl"><label>ROLL <b id="vR">keep selling the old ROLL</b></label><div class="tog" id="rollTog"><button data-r="keep" class="on">Keep</button><button data-r="pause">Pause it</button><button data-r="relaunch">Rebuild for Boomers ($1.6M R&amp;D)</button></div><div class="hint" id="rollHint">The old ROLL sits far from any segment's ideal point. It is losing about $2.5M a period.</div></div>
+<div class="ctl" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="hint">Spend this period: <b class="num" id="spend">$—</b> of <b class="num" id="budget">$—</b> budget</span><button class="btn primary" id="run">Run Period 1 →</button></div>
+</div>
+</div>
+<div>
+<div class="kpis">
+<div class="kpi"><b class="num" id="kS">—</b><small>Your SPI</small></div>
+<div class="kpi"><b class="num" id="kR">797</b><small>RISE's real SPI, same period</small></div>
+<div class="kpi" id="kCwrap"><b class="num" id="kC">$0</b><small>Cumulative contribution</small></div>
+</div>
+<div class="race" id="race"></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>You</span><span><i style="background:var(--fg2)"></i>RISE (actual)</span></div>
+<div id="log"></div>
+</div>
+</div>
+</section>
+
+<!-- END -->
+<section id="end" class="screen">
+<p class="eyebrow">Final results · after Period 6</p>
+<h1 id="endline">You finished with SPI —</h1>
+<p style="font-size:19px;max-width:760px;margin-top:12px" id="endsub"></p>
+<div class="grid">
+<div>
+<h3>Where you'd stand in the industry (Period 5 scoreboard)</h3>
+<table id="board"></table>
+<div class="share"><span class="hint">Your result code:</span><code class="code" id="code">—</code><button class="btn" id="copy">Copy share link</button></div>
+<p class="hint">Paste the link in the class thread. Anyone who opens it sees your run on the chart.</p>
+<p style="margin-top:18px"><button class="btn primary big" id="again">Play again</button> <a class="btn big" href="index.html#deck" style="text-decoration:none;display:inline-block">See the real story</a></p>
+</div>
+<div>
+<div class="race" id="race2"></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>You</span><span><i style="background:var(--fg2)"></i>RISE (actual)</span></div>
+<div id="lessons"></div>
+</div>
+</div>
+</section>
+</div>
+<span class="draft">DRAFT</span>
+
+<script>
+(function(){
+'use strict';
+// ---------- Calibration: the real world we played in ----------
+const RISE_SPI=[797,895,1106,1252,1553,null];           // Period 6 pending publication
+const MARKET=[980,1250,1500,1900,2294,2330];             // Sonites units (k) by period
+const PREMIUM=[300,360,440,520,585,540];                 // units (k) our two segments would buy from a well-placed ROCK at $445, full awareness
+const RIVAL_P5=[["M",2450],["S",1781],["T",1602],["RISE",1553]];
+const RETAIL=0.67;                                       // selling price / retail price (P5: $299 of $445)
+const SALESFORCE=1.8;                                    // $M per period
+const briefs=[
+ "Period 1. ROCK is well placed but under-known. ROLL is a legacy product nobody's ideal point sits near. You have a modest budget.",
+ "Period 2. Demand is growing. Rivals (TONE, MOOD) are near your price. A cost project would start paying from Period 3.",
+ "Period 3. The market is up 20%. If you sold out last period, some of those customers have already bought elsewhere.",
+ "Period 4. Peak growth. Capacity is the whole game now. ROLL, if still the old one, is bleeding.",
+ "Period 5. The Vodite market opens for rivals; your segments are still buying. Last big push.",
+ "Period 6. Growth in Professionals slows. Don't over-build into a flattening segment."
+];
+// ---------- State ----------
+let S; const $=id=>document.getElementById(id);
+function reset(){S={r:0,price:445,units:300,ad:5,cost:false,costFunded:-1,roll:'keep',rollState:'old',rollSince:-1,aware:0.55,cum:0,cumUnits:0,inv:0,lostPct:0,lastSold:0,lastRev:0,spi:[],hist:[],soldOut:0,rollLoss:0,budgetLeft:0};}
+function unitCost(){let c=227*Math.pow(Math.max(S.cumUnits,200)/200,-0.18);if(S.costFunded>=0&&S.r>S.costFunded)c*=0.85;return Math.max(80,c);}
+function budget(){return Math.round((7+0.09*S.cum)*10)/10;}
+function spend(){return S.ad+(S.cost?1.4:0)+(S.roll==='relaunch'&&S.rollState!=='new'?1.6:0)+(S.roll==='pause'&&S.rollState==='old'?0.5:0);}
+function fmtM(x){return (x<0?'−':'')+'$'+Math.abs(x).toFixed(1)+'M';}
+function fmtK(x){return Math.round(x)+'k';}
+// ---------- One period ----------
+function runPeriod(){
+  const r=S.r; const price=S.price, prod=S.units, ad=S.ad;
+  // awareness
+  S.aware=Math.min(0.95,S.aware+0.04+0.035*Math.min(ad,9)/5);
+  // demand
+  let d=PREMIUM[r]*Math.pow(445/price,1.9)*(0.45+0.55*S.aware);
+  if(S.lostPct>0.10)d*=0.95;                // the sell-out trap
+  if(price>500)d*=0.9;
+  const avail=prod+S.inv;
+  const sold=Math.min(avail,d);
+  const lost=Math.max(0,d-sold); S.lostPct=d>0?lost/d:0; if(S.lostPct>0.08)S.soldOut++;
+  const invEnd=avail-sold; const invCost=invEnd*0.008; // $8 a unit held
+  const cost=unitCost(); S.cumUnits+=prod;
+  const sell=price*RETAIL; const rev=sold*sell/1000; // $M
+  let contrib=sold*(sell-cost)/1000-ad-SALESFORCE-invCost;
+  // ROLL
+  let rollTxt='',rollC=0;
+  if(S.roll==='relaunch'&&S.rollState!=='new'){S.rollState='new';S.rollSince=r;rollC=-1.6-1.0;rollTxt='ROLL rebuilt for Boomers: $1.6M R&D, relaunch next period.';}
+  else if(S.rollState==='new'){const k=r-S.rollSince;rollC=[0,0.4,2.0,3.5,4.5,5][Math.min(k,5)];rollTxt=k===1?'New ROLL on sale at $349: small profit while awareness builds.':'New ROLL contributing '+fmtM(rollC)+'.';}
+  else if(S.roll==='pause'){if(S.rollState==='old'){rollC=-0.5;S.rollState='paused';rollTxt='ROLL paused. One-time wind-down cost, then nothing.';}else{rollC=0;rollTxt='ROLL stays paused.';}}
+  else{ if(S.rollState==='old'){rollC=-2.5-0.3*r;S.rollLoss+=-rollC;rollTxt='Old ROLL lost '+fmtM(-rollC)+'.';} else if(S.rollState==='paused'){rollC=0;rollTxt='ROLL stays paused.';} }
+  if(S.cost&&S.costFunded<0){S.costFunded=r;contrib-=1.4;}
+  contrib+=rollC;
+  S.cum+=contrib; S.inv=invEnd;
+  const share=sold/MARKET[r];
+  const growth=S.lastRev>0?Math.max(-0.3,Math.min(0.6,rev/S.lastRev-1)):0;
+  const spi=Math.round(1.2*(430+2.75*S.cum+1500*share+480*growth- (S.lostPct>0.1?40:0)));
+  S.spi.push(spi); S.lastSold=sold; S.lastRev=rev;
+  S.hist.push({r:r+1,price,prod,sold,d,lost,cost,rev,contrib,spi,ad,roll:S.rollState});
+  // log
+  let msg=`<b>Period ${r+1}.</b> Sold ${fmtK(sold)} of ${fmtK(d)} wanted at $${price}. `;
+  if(lost>d*0.08)msg+=`<b>Sold out</b>: about ${fmtK(lost)} units of demand went unserved. `;
+  if(invEnd>prod*0.15)msg+=`Over-built: ${fmtK(invEnd)} units in inventory. `;
+  msg+=`Unit cost $${Math.round(cost)}, margin $${Math.round(sell-cost)} after the retailer. Revenue ${fmtM(rev)}, contribution ${fmtM(contrib)}. ${rollTxt}`;
+  const bad=lost>d*0.08||contrib<0;
+  $('log').innerHTML=`<div class="log fade ${bad?'bad':''}">${msg}</div>`+$('log').innerHTML;
+  S.r++;
+  S.cost=false; if(S.rollState==='new')S.roll='keep'; if(S.rollState==='paused'&&S.roll==='pause')S.roll='keep';
+  if(S.r>=6)finish(); else setupRound();
+}
+// ---------- UI ----------
+function setupRound(){
+  const r=S.r;
+  $('rtag').textContent=`PERIOD ${r+1} OF 6`;
+  $('rtitle').textContent=r===0?'Your first decisions':['Second period','Third period','Fourth period','Fifth period','Last period'][r-1];
+  $('rbrief').textContent=briefs[r];
+  $('run').textContent=`Run Period ${r+1} →`;
+  $('demandHint').textContent=r===0?'Your first period. The sim never tells you demand in advance; this game shows a range so you can focus on the decisions.':`Last period you sold ${fmtK(S.lastSold)}${S.lostPct>0.08?' and sold out':''}${S.inv>0?'; '+fmtK(S.inv)+' units are in inventory':''}. The market grows about ${Math.round((MARKET[r]/MARKET[r-1]-1)*100)}% this period.`;
+  if(r>0&&S.units<S.lastSold*1.05)S.units=Math.min(900,Math.round(S.lastSold*1.05/10)*10);
+  $('u').value=S.units;
+  $('cost').disabled=S.costFunded>=0; $('cost').classList.toggle('on',S.cost);
+  $('vC').textContent=S.costFunded>=0?'funded in Period '+(S.costFunded+1):(S.cost?'funding this period':'not funded');
+  const tog=$('rollTog').querySelectorAll('button');
+  tog.forEach(b=>{b.classList.toggle('on',b.dataset.r===S.roll);});
+  if(S.rollState==='new'){tog.forEach(b=>b.disabled=true);$('vR').textContent='rebuilt and on sale';$('rollHint').textContent='The new ROLL matches the Boomer ideal. Contribution grows each period.';}
+  else{tog.forEach(b=>b.disabled=false);$('vR').textContent={keep:S.rollState==='paused'?'paused':'keep selling the old ROLL',pause:'pause it',relaunch:'rebuild for Boomers'}[S.roll];$('rollHint').textContent=S.rollState==='paused'?'ROLL is paused. Rebuilding it costs $1.6M and starts paying the period after.':'The old ROLL sits far from any segment’s ideal point. It is losing about $2.5M a period.';}
+  $('kR').textContent=RISE_SPI[r]!==null?RISE_SPI[r].toLocaleString():'pending';
+  $('kS').textContent=S.spi.length?S.spi[S.spi.length-1].toLocaleString():'—';
+  $('kC').textContent=fmtM(S.cum); $('kCwrap').classList.toggle('bad',S.cum<0);
+  refresh(); draw($('race'));
+}
+function estDemand(){const aw=Math.min(0.95,S.aware+0.04+0.035*Math.min(S.ad,9)/5);let d=PREMIUM[S.r]*Math.pow(445/S.price,1.9)*(0.45+0.55*aw);if(S.lostPct>0.10)d*=0.95;if(S.price>500)d*=0.9;return d;}
+function refresh(){
+  const ed=estDemand(); $('est').textContent=`Likely demand at this price and ad level: about ${fmtK(ed*0.9)}–${fmtK(ed*1.1)}${S.inv>0?' (you already hold '+fmtK(S.inv)+')':''}. Build near the top of that range.`;
+  $('vP').textContent='$'+S.price; $('vU').textContent=S.units+'k units'; $('vA').textContent='$'+S.ad.toFixed(1)+'M';
+  const b=budget(), sp=spend(); S.budgetLeft=b-sp;
+  $('budget').textContent='$'+b.toFixed(1)+'M'; $('spend').textContent='$'+sp.toFixed(1)+'M';
+  $('spend').style.color=sp>b?'var(--bad)':'inherit'; $('run').disabled=sp>b;
+  $('run').title=sp>b?'Over budget: cut advertising or defer a project':'';
+}
+function draw(el,final){
+  const W=560,H=260,L=46,R=14,T=14,B=30; const n=6; const max=2600;
+  const x=i=>L+i*(W-L-R)/(n-1), y=v=>T+(H-T-B)*(1-v/max);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share price index by period, you versus RISE">`;
+  [500,1000,1500,2000,2500].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="var(--fg2)" font-family="IBM Plex Mono,monospace">${v.toLocaleString()}</text>`;});
+  for(let i=0;i<n;i++)s+=`<text x="${x(i)}" y="${H-10}" font-size="11" text-anchor="middle" fill="var(--fg2)" font-family="IBM Plex Mono,monospace">P${i+1}</text>`;
+  const rp=RISE_SPI.map((v,i)=>v===null?null:[x(i),y(v)]).filter(Boolean);
+  s+=`<polyline fill="none" stroke="var(--fg2)" stroke-width="2.5" stroke-dasharray="6 5" points="${rp.map(p=>p.join(',')).join(' ')}"/>`;
+  rp.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--fg2)"/>`);
+  const yp=S.spi.map((v,i)=>[x(i),y(Math.max(0,Math.min(max,v)))]);
+  if(yp.length)s+=`<polyline fill="none" stroke="var(--accent)" stroke-width="3.5" points="${yp.map(p=>p.join(',')).join(' ')}"/>`;
+  yp.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--accent)"/><text x="${p[0]}" y="${p[1]-10}" font-size="12" text-anchor="middle" fill="var(--fg)" font-family="IBM Plex Mono,monospace">${S.spi[i].toLocaleString()}</text>`);
+  s+='</svg>'; el.innerHTML=s;
+}
+function finish(){
+  const fin=S.spi[5], atP5=S.spi[4];
+  $('play').classList.remove('on'); $('end').classList.add('on'); window.scrollTo(0,0);
+  const beat=atP5>1553;
+  $('endline').textContent=`You finished with SPI ${fin.toLocaleString()}`;
+  $('endsub').innerHTML=beat?`At Period 5 you were at <b class="num">${atP5.toLocaleString()}</b> against RISE's real <b class="num">1,553</b>. You beat us. Cumulative contribution ${fmtM(S.cum)} (ours: $244M through P5).`:`At Period 5 you were at <b class="num">${atP5.toLocaleString()}</b> against RISE's real <b class="num">1,553</b>. Close, but we held you off. Cumulative contribution ${fmtM(S.cum)} (ours: $244M through P5).`;
+  const rows=[...RIVAL_P5,["You",atP5]].sort((a,b)=>b[1]-a[1]);
+  $('board').innerHTML='<tr><th>#</th><th>Firm</th><th class="r">SPI at P5</th></tr>'+rows.map((r,i)=>`<tr class="${r[0]==='You'?'you':''}"><td>${i+1}</td><td>${r[0]}</td><td class="num">${r[1].toLocaleString()}</td></tr>`).join('');
+  const L=[];
+  if(S.soldOut>=2)L.push(['The capacity trap.','You sold out in '+S.soldOut+' periods. Every unit of unmet demand was margin left on the table, and some of those buyers didn’t come back. RISE did this three times (P3, P4, P5). Slide 7, lesson 2.']);
+  else L.push(['You dodged the capacity trap.','RISE sold out in three periods; you kept production ahead of demand. That was our biggest single mistake.']);
+  if(S.rollState==='old')L.push(['The ROLL money pit.','You fed the old ROLL for six periods: about '+fmtM(S.rollLoss)+' gone. The product was never the problem for Boomers’ wallets; its position was. Pause early, rebuild once. Slide 7, lesson 3.']);
+  else if(S.rollState==='new'&&S.rollSince<=2)L.push(['You fixed ROLL early.','Rebuilding in Period '+(S.rollSince+1)+' is exactly what we wish we had done. We waited until Period 4.']);
+  else L.push(['ROLL, handled late or not at all.','Pausing stops the bleeding; only a rebuild turns it into a second profit line. We rebuilt in Period 4 and it was contributing by Period 6.']);
+  if(S.costFunded>=0&&S.costFunded<=1)L.push(['Cost is strategy.','Funding the cost project early is what let RISE hold $445 while rivals cut price and still lost share. Slide 7, lesson 1.']);
+  else if(S.costFunded<0)L.push(['You never funded the cost project.','RISE took unit cost from $227 to $89 over six periods. Half of our contribution came from that, not from price.']);
+  $('lessons').innerHTML=L.map(l=>`<div class="lesson"><b>${l[0]}</b> ${l[1]}</div>`).join('');
+  draw($('race2'),true);
+  const code='R'+S.spi.map(v=>v.toString(36)).join('-')+'-'+Math.round(S.cum).toString(36);
+  $('code').textContent=code;
+  try{history.replaceState(null,'','#'+code);}catch(e){}
+}
+function loadCode(h){
+  const m=/^#?R([0-9a-z-]+)$/.exec(h||''); if(!m)return false;
+  const parts=m[1].split('-'); if(parts.length!==7)return false;
+  reset(); S.spi=parts.slice(0,6).map(p=>parseInt(p,36)); S.cum=parseInt(parts[6],36); S.r=6;
+  if(S.spi.some(isNaN))return false;
+  $('intro').classList.remove('on'); finish();
+  $('endsub').innerHTML='Someone shared this run. '+$('endsub').innerHTML; $('lessons').innerHTML='';
+  return true;
+}
+// ---------- Wiring ----------
+$('start').addEventListener('click',()=>{reset();$('intro').classList.remove('on');$('play').classList.add('on');$('log').innerHTML='';setupRound();});
+$('again').addEventListener('click',()=>{reset();$('end').classList.remove('on');$('play').classList.add('on');$('log').innerHTML='';try{history.replaceState(null,'',' ');}catch(e){}setupRound();});
+$('p').addEventListener('input',e=>{S.price=+e.target.value;refresh();});
+$('u').addEventListener('input',e=>{S.units=+e.target.value;refresh();});
+$('a').addEventListener('input',e=>{S.ad=+e.target.value;refresh();});
+$('cost').addEventListener('click',()=>{S.cost=!S.cost;$('cost').classList.toggle('on',S.cost);$('vC').textContent=S.cost?'funding this period':'not funded';refresh();});
+$('rollTog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.roll=b.dataset.r;$('rollTog').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('vR').textContent={keep:S.rollState==='paused'?'paused':'keep selling the old ROLL',pause:'pause it',relaunch:'rebuild for Boomers'}[S.roll];refresh();});
+$('run').addEventListener('click',runPeriod);
+$('copy').addEventListener('click',()=>{const url=location.href.split('#')[0]+'#'+$('code').textContent;const done=()=>{$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy share link',1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(()=>{window.getSelection().selectAllChildren($('code'));});}else{window.getSelection().selectAllChildren($('code'));}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('play').classList.contains('on')&&!$('run').disabled&&document.activeElement.tagName!=='BUTTON')runPeriod();});
+reset(); if(!loadCode(location.hash)){/* intro */}
+})();
+</script>
+</body></html>
